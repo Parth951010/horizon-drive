@@ -426,19 +426,7 @@
     text-shadow: none;
   }
 
-  .color-swatch {
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, 0.35);
-    cursor: pointer;
-    transition: transform 0.15s ease, border-color 0.15s ease;
-  }
 
-  .color-swatch.active {
-    transform: scale(1.2);
-    border-color: #ffffff;
-  }
 
   .hud-center-panel {
     justify-self: center;
@@ -785,6 +773,414 @@
     gap: 12px;
   }
 
+  /* Horizon Journey progression: a quiet, glassy journal that stays out of the road view. */
+  .journey-open-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+  }
+
+  .journey-level-dot {
+    display: inline-grid;
+    place-items: center;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #7dd3fc, #6366f1);
+    color: #07111e;
+    font: 700 0.62rem 'JetBrains Mono', monospace;
+    text-shadow: none;
+  }
+
+  #journeyUnlockToast {
+    position: fixed;
+    top: 74px;
+    right: 18px;
+    z-index: 75;
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 11px;
+    width: min(360px, calc(100vw - 28px));
+    padding: 13px 15px;
+    border: 1px solid rgba(125, 211, 252, 0.42);
+    border-radius: 17px;
+    background: linear-gradient(135deg, rgba(9, 20, 35, 0.93), rgba(28, 35, 67, 0.91));
+    box-shadow: 0 14px 42px rgba(0, 0, 0, 0.34), 0 0 26px rgba(56, 189, 248, 0.12);
+    backdrop-filter: blur(14px);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(18px, -5px, 0) scale(0.98);
+    transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  #journeyUnlockToast.show {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  .journey-toast-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    color: #e0f2fe;
+    font-size: 1.35rem;
+    background: linear-gradient(145deg, rgba(56, 189, 248, 0.30), rgba(99, 102, 241, 0.26));
+    border: 1px solid rgba(186, 230, 253, 0.25);
+  }
+
+  .journey-toast-kicker {
+    color: #7dd3fc;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+  }
+
+  .journey-toast-title {
+    margin-top: 2px;
+    color: #fff;
+    font: 700 0.94rem 'Quicksand', sans-serif;
+  }
+
+  .journey-toast-copy {
+    margin-top: 3px;
+    color: rgba(226, 232, 240, 0.76);
+    font-size: 0.72rem;
+    line-height: 1.4;
+  }
+
+  #journeyUnlockToast.compact {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 9px;
+    padding: 10px 12px;
+    border-color: rgba(148, 163, 184, 0.28);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  }
+
+  #journeyUnlockToast.compact .journey-toast-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    font-size: 1rem;
+  }
+
+  #journeyOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(10px, 3vw, 28px);
+    background: rgba(3, 8, 18, 0.68);
+    backdrop-filter: blur(11px);
+  }
+
+  #journeyOverlay.active { display: flex; }
+
+  .journey-shell {
+    display: flex;
+    flex-direction: column;
+    width: min(1060px, 100%);
+    max-height: min(900px, 94vh);
+    min-height: 560px;
+    overflow: hidden;
+    border: 1px solid rgba(186, 230, 253, 0.20);
+    border-radius: 26px;
+    color: #f8fafc;
+    background:
+      radial-gradient(ellipse at 88% 0%, rgba(56, 189, 248, 0.12), transparent 38%),
+      linear-gradient(155deg, rgba(14, 24, 43, 0.98), rgba(8, 14, 27, 0.98));
+    box-shadow: 0 30px 100px rgba(0, 0, 0, 0.54), inset 0 1px rgba(255,255,255,0.04);
+    text-shadow: none;
+  }
+
+  .journey-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 24px 28px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  }
+
+  .journey-eyebrow {
+    color: #7dd3fc;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .journey-title {
+    margin-top: 5px;
+    font: 700 clamp(1.5rem, 3vw, 2rem) 'Quicksand', sans-serif;
+    letter-spacing: 0.015em;
+  }
+
+  .journey-subtitle {
+    margin-top: 5px;
+    color: rgba(226, 232, 240, 0.67);
+    font-size: 0.79rem;
+  }
+
+  .journey-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .journey-save-state {
+    color: rgba(203, 213, 225, 0.68);
+    font-size: 0.68rem;
+    white-space: nowrap;
+  }
+
+  .journey-close {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    border: 1px solid rgba(255,255,255,0.14);
+    color: #e2e8f0;
+    background: rgba(255,255,255,0.06);
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+
+  .journey-tabs {
+    display: flex;
+    gap: 6px;
+    padding: 12px 28px 0;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .journey-tab {
+    flex: 0 0 auto;
+    padding: 9px 13px;
+    border: 1px solid transparent;
+    border-radius: 10px 10px 0 0;
+    color: rgba(203, 213, 225, 0.70);
+    background: transparent;
+    font: 600 0.73rem 'Inter', sans-serif;
+    cursor: pointer;
+  }
+
+  .journey-tab:hover { color: #fff; background: rgba(255,255,255,0.05); }
+  .journey-tab[aria-selected="true"] {
+    color: #e0f2fe;
+    border-color: rgba(125,211,252,0.2);
+    background: rgba(56,189,248,0.10);
+  }
+
+  .journey-content {
+    flex: 1;
+    overflow: auto;
+    padding: 20px 28px 28px;
+    overscroll-behavior: contain;
+  }
+
+  .journey-panel[hidden] { display: none; }
+
+  .journey-level-card {
+    display: grid;
+    grid-template-columns: 66px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    padding: 17px 19px;
+    border: 1px solid rgba(125,211,252,0.19);
+    border-radius: 18px;
+    background: linear-gradient(105deg, rgba(14, 116, 144, 0.20), rgba(79, 70, 229, 0.12) 62%, rgba(255,255,255,0.035));
+  }
+
+  .journey-level-mark {
+    display: grid;
+    place-items: center;
+    width: 62px;
+    height: 62px;
+    border-radius: 19px;
+    color: #07111e;
+    background: linear-gradient(145deg, #bae6fd, #818cf8);
+    box-shadow: 0 8px 24px rgba(56,189,248,0.18);
+    font: 700 1.35rem 'JetBrains Mono', monospace;
+  }
+
+  .journey-level-label {
+    color: #7dd3fc;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .journey-level-name { margin-top: 3px; font: 700 1.07rem 'Quicksand', sans-serif; }
+
+  .journey-xp-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 9px;
+    color: rgba(226,232,240,0.7);
+    font: 500 0.66rem 'JetBrains Mono', monospace;
+  }
+
+  .journey-progress-track {
+    height: 7px;
+    margin-top: 6px;
+    overflow: hidden;
+    border-radius: 99px;
+    background: rgba(255,255,255,0.11);
+  }
+
+  .journey-progress-fill {
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #38bdf8, #818cf8);
+    transition: width 0.5s ease;
+  }
+
+  .journey-credit-block { text-align: right; }
+  .journey-credit-value { color: #fcd34d; font: 700 1.25rem 'JetBrains Mono', monospace; }
+  .journey-credit-label { margin-top: 3px; color: rgba(226,232,240,0.6); font-size: 0.59rem; letter-spacing: 0.12em; text-transform: uppercase; }
+
+  .journey-section-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 22px 0 10px;
+  }
+
+  .journey-section-heading h3 { color: #f8fafc; font: 700 0.93rem 'Quicksand', sans-serif; }
+  .journey-section-heading span { color: rgba(203,213,225,0.55); font-size: 0.66rem; }
+
+  .journey-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .journey-stat {
+    min-width: 0;
+    padding: 13px 14px;
+    border: 1px solid rgba(255,255,255,0.085);
+    border-radius: 14px;
+    background: rgba(255,255,255,0.035);
+  }
+
+  .journey-stat-label { color: rgba(203,213,225,0.59); font-size: 0.62rem; }
+  .journey-stat-value { margin-top: 6px; color: #fff; font: 700 1rem 'JetBrains Mono', monospace; overflow-wrap: anywhere; }
+  .journey-stat-note { margin-top: 3px; color: rgba(148,163,184,0.65); font-size: 0.59rem; }
+
+  .journey-two-col { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 12px; }
+  .journey-inset {
+    padding: 15px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 15px;
+    background: rgba(255,255,255,0.027);
+  }
+
+  .journey-marker-list, .journey-achievement-list, .journey-challenge-list, .journey-vehicle-list {
+    display: grid;
+    gap: 8px;
+  }
+
+  .journey-marker-row {
+    display: grid;
+    grid-template-columns: 28px minmax(0,1fr) auto;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 10px;
+    border: 1px solid rgba(255,255,255,0.055);
+    border-radius: 11px;
+    background: rgba(255,255,255,0.025);
+  }
+
+  .journey-marker-row.is-done { border-color: rgba(52,211,153,0.16); background: rgba(16,185,129,0.055); }
+  .journey-marker-icon { color: #7dd3fc; font-size: 0.87rem; text-align: center; }
+  .journey-marker-row.is-done .journey-marker-icon { color: #6ee7b7; }
+  .journey-marker-name { color: rgba(241,245,249,0.89); font-size: 0.69rem; font-weight: 600; }
+  .journey-marker-distance { margin-top: 2px; color: rgba(148,163,184,0.67); font-size: 0.58rem; }
+  .journey-marker-reward { color: #fcd34d; font: 600 0.61rem 'JetBrains Mono', monospace; white-space: nowrap; }
+
+  .journey-explore-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .journey-tag {
+    padding: 5px 8px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 99px;
+    color: rgba(203,213,225,0.51);
+    background: rgba(255,255,255,0.025);
+    font-size: 0.59rem;
+  }
+  .journey-tag.is-found { color: #c4f1df; border-color: rgba(52,211,153,0.18); background: rgba(16,185,129,0.075); }
+
+  .journey-achievement-card {
+    display: grid;
+    grid-template-columns: 43px minmax(0,1fr) auto;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 13px;
+    border: 1px solid rgba(255,255,255,0.075);
+    border-radius: 14px;
+    background: rgba(255,255,255,0.03);
+  }
+
+  .journey-achievement-card.unlocked { border-color: rgba(125,211,252,0.20); background: linear-gradient(100deg, rgba(56,189,248,0.085), rgba(255,255,255,0.025)); }
+  .journey-achievement-icon { display:grid; place-items:center; width:42px; height:42px; border-radius:12px; color:#64748b; background:rgba(148,163,184,0.09); font-size:1.12rem; filter:grayscale(1); }
+  .journey-achievement-card.unlocked .journey-achievement-icon { color:#bae6fd; background:rgba(56,189,248,0.14); filter:none; }
+  .journey-achievement-name { color:#f1f5f9; font:700 0.78rem 'Quicksand',sans-serif; }
+  .journey-achievement-desc { margin-top:3px; color:rgba(203,213,225,0.62); font-size:0.64rem; line-height:1.4; }
+  .journey-achievement-meta { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:6px; margin-top:5px; }
+  .journey-rarity { padding:3px 6px; border-radius:99px; color:#cbd5e1; background:rgba(148,163,184,0.12); font-size:0.53rem; text-transform:uppercase; letter-spacing:0.08em; }
+  .journey-rarity.uncommon { color:#6ee7b7; background:rgba(16,185,129,0.14); }
+  .journey-rarity.rare { color:#93c5fd; background:rgba(59,130,246,0.13); }
+  .journey-rarity.epic { color:#d8b4fe; background:rgba(168,85,247,0.14); }
+  .journey-rarity.legendary { color:#fde68a; background:rgba(245,158,11,0.14); }
+  .journey-achievement-reward { color:#fcd34d; font:600 0.6rem 'JetBrains Mono',monospace; white-space:nowrap; }
+  .journey-achievement-date { margin-top:4px; color:rgba(148,163,184,0.7); font-size:0.56rem; }
+
+  .journey-challenge-card {
+    display: grid;
+    grid-template-columns: 42px minmax(0,1fr) auto;
+    gap: 11px;
+    align-items: center;
+    padding: 13px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    background: rgba(255,255,255,0.03);
+  }
+  .journey-challenge-icon { display:grid;place-items:center;width:40px;height:40px;border-radius:12px;color:#bae6fd;background:rgba(56,189,248,0.12);font-size:1.05rem; }
+  .journey-challenge-name { font:700 0.78rem 'Quicksand',sans-serif; }
+  .journey-challenge-desc { margin-top:3px;color:rgba(203,213,225,0.61);font-size:0.63rem; }
+  .journey-challenge-progress { margin-top:8px; }
+  .journey-challenge-foot { display:flex;justify-content:space-between;gap:8px;margin-top:5px;color:rgba(148,163,184,0.72);font:500 0.58rem 'JetBrains Mono',monospace; }
+  .journey-challenge-reward { color:#fcd34d;font:600 0.62rem 'JetBrains Mono',monospace;white-space:nowrap; }
+  .journey-complete-label { color:#6ee7b7;font-size:0.58rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase; }
+
+  .journey-vehicle-card {
+    display: grid;
+    grid-template-columns: 38px minmax(0,1fr);
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 13px;
+    background: rgba(255,255,255,0.03);
+  }
+  .journey-vehicle-chip { width:34px;height:34px;border:2px solid rgba(255,255,255,0.27);border-radius:11px;box-shadow:inset 0 0 8px rgba(255,255,255,0.14); }
+  .journey-vehicle-name { font:700 0.75rem 'Quicksand',sans-serif; }
+  .journey-vehicle-note { margin-top:3px;color:rgba(148,163,184,0.68);font-size:0.59rem; }
+
+  .journey-empty { padding:20px;text-align:center;color:rgba(203,213,225,0.58);font-size:0.72rem; }
+  .journey-storage-note { margin-top:16px;color:rgba(148,163,184,0.58);font-size:0.6rem;line-height:1.45; }
+  .journey-focusable:focus-visible, #journeyOverlay button:focus-visible, #journeyOverlay [tabindex]:focus-visible { outline:2px solid #7dd3fc;outline-offset:3px; }
+
   @media (max-width: 960px) {
     .hud-bottom-bar {
       grid-template-columns: 1fr;
@@ -803,6 +1199,32 @@
     #touchControls {
       bottom: 185px;
     }
+    .journey-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .journey-two-col { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 620px) {
+    #journeyOverlay { padding:0;align-items:stretch; }
+    .journey-shell { width:100%;height:100%;max-height:100%;min-height:0;border-radius:0;border-left:0;border-right:0; }
+    .journey-header { padding:17px 17px 14px; }
+    .journey-header-actions { align-items:flex-end;flex-direction:column-reverse;gap:7px; }
+    .journey-save-state { font-size:0.57rem; }
+    .journey-tabs { padding:10px 14px 0; }
+    .journey-content { padding:15px 15px 24px; }
+    .journey-level-card { grid-template-columns:52px minmax(0,1fr);gap:11px;padding:13px; }
+    .journey-level-mark { width:50px;height:50px;border-radius:15px;font-size:1.1rem; }
+    .journey-credit-block { grid-column:2;text-align:left;display:flex;align-items:baseline;gap:6px; }
+    .journey-credit-value { font-size:0.92rem; }
+    .journey-credit-label { margin:0; }
+    .journey-achievement-card { grid-template-columns:38px minmax(0,1fr);gap:9px;padding:10px; }
+    .journey-achievement-icon { width:36px;height:36px; }
+    .journey-achievement-reward { grid-column:2;justify-content:flex-start; }
+    .journey-challenge-card { grid-template-columns:34px minmax(0,1fr);gap:9px;padding:10px; }
+    .journey-challenge-icon { width:33px;height:33px; }
+    .journey-challenge-reward { grid-column:2; }
+    .journey-vehicle-card { grid-template-columns:32px minmax(0,1fr);gap:8px;padding:9px; }
+    .journey-vehicle-chip { width:29px;height:29px;border-radius:9px; }
+    #journeyUnlockToast { top:12px;right:10px; }
   }
 </style>
 </head>
@@ -849,6 +1271,9 @@
     <div class="splash-actions">
       <button class="btn-begin" id="btnBeginDrive" type="button">Begin Drive</button>
       <button class="btn-zen-auto" id="btnBeginAutodrive" type="button">Zen Autodrive</button>
+      <button class="btn-zen-auto journey-open-btn" id="btnOpenProgressionSplash" type="button" aria-haspopup="dialog">
+        <span aria-hidden="true">✦</span> Journey <span class="journey-level-dot" data-journey-level>1</span>
+      </button>
     </div>
   </div>
 
@@ -857,6 +1282,7 @@
     <span class="key-hint"><kbd>C</kbd> Driver Seat / 6 Views</span>
     <span class="key-hint"><kbd>1</kbd>–<kbd>6</kbd> / <kbd>V</kbd> Cars</span>
     <span class="key-hint"><kbd>F</kbd> Autodrive</span>
+    <span class="key-hint"><kbd>J</kbd> Journey</span>
     <span class="key-hint"><kbd>R</kbd> Reset Road</span>
     <span class="key-hint"><kbd>Q</kbd><kbd>E</kbd> Weather</span>
     <span class="key-hint"><kbd>U</kbd> Zen UI</span>
@@ -916,6 +1342,10 @@
         <span>Setup</span>
         <kbd>Esc</kbd>
       </button>
+      <button class="hud-pill journey-open-btn" id="btnOpenProgression" type="button" title="Open your Journey progress" aria-haspopup="dialog">
+        <span class="journey-level-dot" data-journey-level>1</span>
+        <span>Journey</span>
+      </button>
     </div>
   </div>
 
@@ -953,13 +1383,6 @@
         <button class="chip-btn" data-weather="2" type="button">Precip</button>
         <button class="chip-btn" data-weather="3" type="button">Sunset</button>
         <button class="chip-btn" data-weather="4" type="button">Night</button>
-        <div style="display:flex; gap:5px; margin-left:auto;" id="paintSwatches">
-          <div class="color-swatch active" data-color="#f43f5e" style="background:#f43f5e;" title="Rosso Corsa"></div>
-          <div class="color-swatch" data-color="#38bdf8" style="background:#38bdf8;" title="Miami Blue"></div>
-          <div class="color-swatch" data-color="#f59e0b" style="background:#f59e0b;" title="Giallo Modena"></div>
-          <div class="color-swatch" data-color="#10b981" style="background:#10b981;" title="Verde Mantis"></div>
-          <div class="color-swatch" data-color="#f8fafc" style="background:#f8fafc;" title="Championship White"></div>
-        </div>
       </div>
     </div>
 
@@ -1010,6 +1433,43 @@
       </div>
     </div>
   </div>
+</div>
+
+<div id="journeyUnlockToast" role="status" aria-live="polite" aria-atomic="true">
+  <div class="journey-toast-icon" id="journeyToastIcon" aria-hidden="true">✦</div>
+  <div>
+    <div class="journey-toast-kicker" id="journeyToastKicker">Journey milestone</div>
+    <div class="journey-toast-title" id="journeyToastTitle">First Journey</div>
+    <div class="journey-toast-copy" id="journeyToastCopy">A new horizon is yours.</div>
+  </div>
+</div>
+
+<div id="journeyOverlay" aria-hidden="true">
+  <section class="journey-shell" role="dialog" aria-modal="true" aria-labelledby="journeyTitle" aria-describedby="journeySubtitle" tabindex="-1">
+    <header class="journey-header">
+      <div>
+        <div class="journey-eyebrow">Horizon Drive · Your road, remembered</div>
+        <h2 class="journey-title" id="journeyTitle">Journey Ledger</h2>
+        <p class="journey-subtitle" id="journeySubtitle">Every mile opens a little more of the horizon.</p>
+      </div>
+      <div class="journey-header-actions">
+        <span class="journey-save-state" id="journeySaveState">Saved on this device</span>
+        <button class="journey-close" id="btnCloseProgression" type="button" aria-label="Close Journey Ledger">×</button>
+      </div>
+    </header>
+    <div class="journey-tabs" role="tablist" aria-label="Journey sections">
+      <button class="journey-tab" id="journeyTabOverview" type="button" role="tab" aria-selected="true" aria-controls="journeyPanelOverview" data-journey-tab="overview">Overview</button>
+      <button class="journey-tab" id="journeyTabAchievements" type="button" role="tab" aria-selected="false" aria-controls="journeyPanelAchievements" data-journey-tab="achievements" tabindex="-1">Achievements</button>
+      <button class="journey-tab" id="journeyTabChallenges" type="button" role="tab" aria-selected="false" aria-controls="journeyPanelChallenges" data-journey-tab="challenges" tabindex="-1">Challenges</button>
+      <button class="journey-tab" id="journeyTabGarage" type="button" role="tab" aria-selected="false" aria-controls="journeyPanelGarage" data-journey-tab="garage" tabindex="-1">Vehicle Collection</button>
+    </div>
+    <div class="journey-content">
+      <section class="journey-panel" id="journeyPanelOverview" role="tabpanel" aria-labelledby="journeyTabOverview" data-journey-panel="overview"></section>
+      <section class="journey-panel" id="journeyPanelAchievements" role="tabpanel" aria-labelledby="journeyTabAchievements" data-journey-panel="achievements" hidden></section>
+      <section class="journey-panel" id="journeyPanelChallenges" role="tabpanel" aria-labelledby="journeyTabChallenges" data-journey-panel="challenges" hidden></section>
+      <section class="journey-panel" id="journeyPanelGarage" role="tabpanel" aria-labelledby="journeyTabGarage" data-journey-panel="garage" hidden></section>
+    </div>
+  </section>
 </div>
 
 <!-- ON-SCREEN TOUCH CONTROLS FOR MOBILE / TABLET -->
@@ -1103,6 +1563,7 @@
       <div><kbd>C</kbd> Driver Seat / 6 Views</div>
       <div><kbd>1</kbd>–<kbd>6</kbd> or <kbd>V</kbd> Switch Car / Supercar</div>
       <div><kbd>F</kbd> Toggle AI Autodrive</div>
+      <div><kbd>J</kbd> Open Journey Ledger</div>
       <div><kbd>R</kbd> Reset to Road</div>
       <div><kbd>Q</kbd> / <kbd>E</kbd> Prev / Next Weather</div>
       <div><kbd>H</kbd> / <kbd>L</kbd> Toggle Headlights</div>
@@ -1815,6 +2276,15 @@ const WEATHERS = [
 
 // Note: In Three.js when +Z is forward and +Y is up, +X is the LEFT-hand driver side!
 // Each vehicle has its own distinct acoustic exhaust profile (exhaustType, harmonic ratios, waveforms, filter, cadence)
+const VEHICLE_FINISHES = [
+  { name: 'Alpine Sage', color: '#6f9e88' },
+  { name: 'Amber Gold', color: '#e4a52c' },
+  { name: 'Ion Violet', color: '#7658cf' },
+  { name: 'Copper Orange', color: '#e46b25' },
+  { name: 'Cobalt Blue', color: '#075bd8' },
+  { name: 'Polished Rosso Red', color: '#c90b20' }
+];
+
 const VEHICLES = [
   {
     name: 'Lv.1 · City Compact',
@@ -2696,7 +3166,6 @@ const state = {
 
   // Vehicle, Progressive Speed & Real Gravity Physics
   vehicleIdx: 1,
-  paintColor: '#f43f5e',
   pos: new THREE.Vector3(0, 0, 10),
   vel: new THREE.Vector3(0, 0, 0),
   velY: 0,           // Real vertical velocity under gravity (m/s)
@@ -2752,6 +3221,1006 @@ const state = {
 
 const keys = {};
 const audio = new SoundscapeEngine();
+
+// ============================================================================
+// 5A. HORIZON JOURNEY — LOCAL-FIRST PROGRESSION & COSMETIC REWARDS
+// ============================================================================
+const PROGRESSION_SAVE_KEY = 'horizon-drive.progression.v2';
+const LEGACY_PROGRESSION_SAVE_KEYS = ['horizon-drive.progression.v1'];
+const BIOME_DISCOVERY_METERS = 1000;
+const ROAD_DISCOVERY_METERS = 250;
+const VEHICLE_DRIVE_METERS = 500;
+const QUALIFIED_SESSION_METERS = 2500;
+const QUALIFIED_SESSION_SECONDS = 300;
+
+const LEGACY_ACHIEVEMENTS = [
+  { id: 'first-drive', name: 'First Drive', description: 'Cover 100 metres in total.', icon: '➤', rarity: 'Common', reward: 50, xp: 55 },
+  { id: 'ten-km', name: '10 KM Journey', description: 'Travel 10 kilometres in total.', icon: '↗', rarity: 'Rare', reward: 140, xp: 160 },
+  { id: 'hundred-km', name: '100 KM Journey', description: 'Travel 100 kilometres in total.', icon: '∞', rarity: 'Epic', reward: 450, xp: 520 },
+  { id: 'every-biome', name: 'Explore Every Biome', description: 'Visit all nine environments.', icon: '◉', rarity: 'Legendary', reward: 800, xp: 900 },
+  { id: 'road-types', name: 'Road Atlas', description: 'Travel on open road, bridge and tunnel.', icon: '⌁', rarity: 'Rare', reward: 180, xp: 210 },
+  { id: 'speed-demon', name: 'Speed Demon', description: 'Reach 250 km/h.', icon: 'ϟ', rarity: 'Rare', reward: 180, xp: 220 },
+  { id: 'smooth-operator', name: 'Smooth Operator', description: 'Drive 1 kilometre without a collision in one session.', icon: '≈', rarity: 'Common', reward: 100, xp: 120 },
+  { id: 'long-distance', name: 'Long Distance Driver', description: 'Complete a 25 kilometre drive.', icon: '→', rarity: 'Epic', reward: 350, xp: 420 },
+  { id: 'night-rider', name: 'Night Rider', description: 'Travel 1 kilometre at night.', icon: '☾', rarity: 'Rare', reward: 160, xp: 190 },
+  { id: 'rain-explorer', name: 'Rain Explorer', description: 'Travel 1 kilometre in rain.', icon: '☂', rarity: 'Rare', reward: 160, xp: 190 },
+  { id: 'thirty-minutes', name: 'Time Well Spent', description: 'Spend 30 minutes driving.', icon: '◷', rarity: 'Epic', reward: 300, xp: 380 },
+  { id: 'ten-sessions', name: 'Welcome Back', description: 'Complete ten 45-second driving sessions.', icon: '↻', rarity: 'Epic', reward: 350, xp: 430 },
+  { id: 'every-vehicle', name: 'The Whole Garage', description: 'Drive every available vehicle.', icon: '▰', rarity: 'Legendary', reward: 650, xp: 760 }
+];
+
+const DISTANCE_MILESTONES = [
+  { meters: 1000, name: 'First Journey', title: '1 KM · First Journey', reward: 50, xp: 60 },
+  { meters: 5000, name: 'Getting Comfortable', title: '5 KM · Getting Comfortable', reward: 100, xp: 120 },
+  { meters: 10000, name: 'Road Explorer', title: '10 KM · Road Explorer', reward: 160, xp: 180 },
+  { meters: 25000, name: 'Dedicated Driver', title: '25 KM · Dedicated Driver', reward: 300, xp: 340 },
+  { meters: 50000, name: 'Horizon Explorer', title: '50 KM · Horizon Explorer', reward: 500, xp: 550 },
+  { meters: 100000, name: 'Endless Journey', title: '100 KM · Endless Journey', reward: 800, xp: 850 },
+  { meters: 250000, name: 'Legendary Traveller', title: '250 KM · Legendary Traveller', reward: 1500, xp: 1600 },
+  { meters: 500000, name: 'Master Explorer', title: '500 KM · Master Explorer', reward: 2800, xp: 3000 }
+];
+
+const JOURNEY_ACHIEVEMENTS = [
+  { id: 'scenic-detours', name: 'Scenic Detours', description: 'Travel 8 km total and cover at least 1 km in three different environments.', icon: '◉', rarity: 'Common', reward: 80, xp: 100, test: (p) => p.data.totalMeters >= 8000 && p.data.biomeMeters.filter((meters) => meters >= BIOME_DISCOVERY_METERS).length >= 3 },
+  { id: 'easygoing-miles', name: 'Easygoing Miles', description: 'Spend 15 minutes actively driving across your journeys.', icon: '◷', rarity: 'Common', reward: 80, xp: 100, test: (p) => p.data.totalSeconds >= 900 },
+  { id: 'three-roads-well-traveled', name: 'Three Roads, Well Traveled', description: 'Drive 15 km total and cover 1.5 km on each road type.', icon: '⌁', rarity: 'Uncommon', reward: 180, xp: 220, test: (p) => p.data.totalMeters >= 15000 && ['open-road', 'bridge', 'tunnel'].every((type) => p.data.roadTypeMeters[type] >= 1500) },
+  { id: 'garage-curiosity', name: 'Garage Curiosity', description: 'Drive at least 1 km in three different vehicles and 6 km total.', icon: '▰', rarity: 'Uncommon', reward: 180, xp: 220, test: (p) => p.data.totalMeters >= 6000 && p.data.vehicleMeters.filter((meters) => meters >= 1000).length >= 3 },
+  { id: 'after-dark-miles', name: 'After Dark Miles', description: 'Travel 8 km while the night environment is active.', icon: '☾', rarity: 'Uncommon', reward: 180, xp: 220, test: (p) => p.data.nightMeters >= 8000 },
+  { id: 'rainlight-route', name: 'Rainlight Route', description: 'Travel 8 km through rainy weather.', icon: '☂', rarity: 'Uncommon', reward: 180, xp: 220, test: (p) => p.data.rainMeters >= 8000 },
+  { id: 'a-clear-run', name: 'A Clear Run', description: 'Reach 300 km/h while the car is moving.', icon: 'ϟ', rarity: 'Rare', reward: 300, xp: 360, test: (p) => p.data.highestSpeedKmh >= 300 },
+  { id: 'unbroken-horizon', name: 'Unbroken Horizon', description: 'Drive 5 km in one session without a collision.', icon: '≈', rarity: 'Rare', reward: 300, xp: 360, test: (p) => p.sessionCleanMeters >= 5000 },
+  { id: 'long-way-round', name: 'The Long Way Round', description: 'Travel 50 km across at least three substantial driving sessions.', icon: '→', rarity: 'Rare', reward: 350, xp: 420, test: (p) => p.data.totalMeters >= 50000 && p.data.qualifiedSessions >= 3 },
+  { id: 'long-afternoon', name: 'The Long Afternoon', description: 'Spend one hour actively driving across your journeys.', icon: '◷', rarity: 'Rare', reward: 350, xp: 420, test: (p) => p.data.totalSeconds >= 3600 },
+  { id: 'regular-return', name: 'Regular Return', description: 'Finish ten substantial drives of at least 2.5 km or five minutes each.', icon: '↻', rarity: 'Epic', reward: 600, xp: 700, test: (p) => p.data.qualifiedSessions >= 10 },
+  { id: 'seasoned-driver', name: 'Seasoned Driver', description: 'Travel 50 km total and cover 5 km on each road type.', icon: '⌁', rarity: 'Epic', reward: 600, xp: 750, test: (p) => p.data.totalMeters >= 50000 && ['open-road', 'bridge', 'tunnel'].every((type) => p.data.roadTypeMeters[type] >= 5000) },
+  { id: 'weathered-horizon', name: 'Weathered Horizon', description: 'Travel 75 km total, including 10 km at night and 10 km in rain.', icon: '☔', rarity: 'Epic', reward: 650, xp: 780, test: (p) => p.data.totalMeters >= 75000 && p.data.nightMeters >= 10000 && p.data.rainMeters >= 10000 },
+  { id: 'biomes-in-depth', name: 'Biomes in Depth', description: 'Travel 50 km total and cover 2 km in each of the nine environments.', icon: '◉', rarity: 'Legendary', reward: 1000, xp: 1200, test: (p) => p.data.totalMeters >= 50000 && p.data.biomeMeters.length >= SEASONS.length && p.data.biomeMeters.every((meters) => meters >= 2000) },
+  { id: 'complete-tour', name: 'Complete Tour', description: 'Travel 25 km total and cover 2 km in every available vehicle.', icon: '▰', rarity: 'Legendary', reward: 1000, xp: 1200, test: (p) => p.data.totalMeters >= 25000 && p.data.vehicleMeters.length >= VEHICLES.length && p.data.vehicleMeters.every((meters) => meters >= 2000) },
+  { id: 'horizon-keeper', name: 'Horizon Keeper', description: 'Travel 250 km, finish ten substantial drives, and spend two hours driving.', icon: '∞', rarity: 'Legendary', reward: 1400, xp: 1600, test: (p) => p.data.totalMeters >= 250000 && p.data.qualifiedSessions >= 10 && p.data.totalSeconds >= 7200 }
+];
+
+const JOURNEY_PAINTS = [
+  { id: 'aurora-teal', name: 'Aurora Teal', color: '#2dd4bf', price: 220, note: 'Cool coastal glow' },
+  { id: 'starlight-violet', name: 'Starlight Violet', color: '#a78bfa', price: 320, note: 'A quiet midnight sheen' },
+  { id: 'solar-flare', name: 'Solar Flare', color: '#fb923c', price: 420, note: 'Warm horizon metal' },
+  { id: 'obsidian-gold', name: 'Obsidian Gold', color: '#d4af37', price: 620, note: 'Deep graphite with a gold cast' }
+];
+
+const DAILY_CHALLENGES = [
+  { id: 'daily-distance', title: 'A little farther', description: 'Drive 8 km today.', icon: '↗', type: 'distance', goal: 8000, target: '8 km', reward: 110, xp: 120 },
+  { id: 'daily-biomes', title: 'Change the view', description: 'Travel at least 1 km in each of two environments today.', icon: '◉', type: 'biomes', goal: 2, target: '2 biomes · 1 km each', perBiome: BIOME_DISCOVERY_METERS, reward: 130, xp: 140 },
+  { id: 'daily-time', title: 'Take the scenic route', description: 'Spend 20 minutes actively driving today.', icon: '◷', type: 'time', goal: 1200, target: '20 min', reward: 120, xp: 130 },
+  { id: 'daily-speed', title: 'Find your rhythm', description: 'Reach 220 km/h while moving today.', icon: 'ϟ', type: 'speed', goal: 220, target: '220 km/h', reward: 130, xp: 145 },
+  { id: 'daily-cars', title: 'Switch it up', description: 'Drive two different vehicles for at least 500 m each today.', icon: '▰', type: 'vehicles', goal: 2, target: '2 vehicles · 500 m each', perVehicle: VEHICLE_DRIVE_METERS, reward: 120, xp: 135 }
+];
+
+const WEEKLY_CHALLENGES = [
+  { id: 'weekly-distance', title: 'A week on the road', description: 'Drive 30 km this week.', icon: '⌁', type: 'distance', goal: 30000, target: '30 km', reward: 320, xp: 360 },
+  { id: 'weekly-biomes', title: 'Wide horizons', description: 'Travel at least 2 km in each of three environments this week.', icon: '◉', type: 'biomes', goal: 3, target: '3 biomes · 2 km each', perBiome: 2000, reward: 350, xp: 390 },
+  { id: 'weekly-cars', title: 'Tour the garage', description: 'Drive four different vehicles for at least 1 km each this week.', icon: '▰', type: 'vehicles', goal: 4, target: '4 vehicles · 1 km each', perVehicle: 1000, reward: 340, xp: 380 },
+  { id: 'weekly-time', title: 'Unhurried miles', description: 'Spend one hour driving this week.', icon: '◷', type: 'time', goal: 3600, target: '60 min', reward: 400, xp: 450 }
+];
+
+function createJourneyNode(tag, className = '', text = '') {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== '') node.textContent = text;
+  return node;
+}
+
+function formatJourneyDistance(meters) {
+  const safeMeters = Math.max(0, Number(meters) || 0);
+  if (safeMeters < 1000) return `${Math.round(safeMeters)} m`;
+  return `${(safeMeters / 1000).toFixed(safeMeters >= 10000 ? 0 : 1)} km`;
+}
+
+function formatJourneyTime(seconds) {
+  const totalMinutes = Math.floor(Math.max(0, Number(seconds) || 0) / 60);
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+  if (hours > 0) return `${hours} hr ${minutes} min`;
+  return `${totalMinutes} min`;
+}
+
+function localJourneyDayKey(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+function localJourneyWeekKey(date = new Date()) {
+  const monday = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  const day = (monday.getDay() + 6) % 7;
+  monday.setDate(monday.getDate() - day);
+  return localJourneyDayKey(monday);
+}
+
+function journeyCalendarDayOrdinal(dayKey) {
+  const [year, month, day] = dayKey.split('-').map(Number);
+  return Math.floor(Date.UTC(year, month - 1, day) / 86400000);
+}
+
+class ProgressionManager {
+  constructor() {
+    this.data = this.createDefaultSave();
+    this.storageAvailable = true;
+    this.writeBlocked = false;
+    this.sessionMeters = 0;
+    this.sessionSeconds = 0;
+    this.sessionCleanMeters = 0;
+    this.sessionImpacts = 0;
+    this.sessionOpen = false;
+    this.saveTimer = 0;
+    this.evaluateTimer = 0;
+    this.lastSavedAt = 0;
+    this.notificationBuckets = { major: this.createNotificationBucket(), normal: this.createNotificationBucket(), minor: this.createNotificationBucket() };
+    this.notificationTimer = 0;
+    this.notificationHideTimer = 0;
+    this.lastNotificationAt = 0;
+    this.notificationActive = false;
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && this.hasPendingNotifications()) this.scheduleNotificationFlush(300);
+    });
+    this.loadSave();
+    this.syncChallengeWindows(false);
+  }
+
+  createPeriodRecord(key) {
+    return {
+      key,
+      meters: 0,
+      seconds: 0,
+      biomes: [],
+      vehicles: [],
+      biomeMeters: Array(SEASONS.length).fill(0),
+      vehicleMeters: Array(VEHICLES.length).fill(0),
+      highestSpeedKmh: 0
+    };
+  }
+
+  createNotificationBucket() {
+    return { count: 0, credits: 0, xp: 0, titles: [], icon: '✦' };
+  }
+
+  hasPendingNotifications() {
+    return Object.values(this.notificationBuckets).some((bucket) => bucket.count > 0);
+  }
+
+  createDefaultSave() {
+    return {
+      version: 2,
+      totalMeters: 0,
+      totalSeconds: 0,
+      longestSessionMeters: 0,
+      highestSpeedKmh: 0,
+      sessionsCompleted: 0,
+      nightMeters: 0,
+      rainMeters: 0,
+      vehicles: [],
+      biomes: [],
+      roadTypes: [],
+      vehicleMeters: Array(VEHICLES.length).fill(0),
+      biomeMeters: Array(SEASONS.length).fill(0),
+      roadTypeMeters: { 'open-road': 0, bridge: 0, tunnel: 0 },
+      qualifiedSessions: 0,
+      milestones: {},
+      achievements: {},
+      legacyAchievements: [],
+      recentUnlocks: [],
+      credits: 0,
+      xp: 0,
+      ownedPaints: [],
+      selectedPaint: '#f43f5e',
+      daily: this.createPeriodRecord(localJourneyDayKey()),
+      weekly: this.createPeriodRecord(localJourneyWeekKey()),
+      challengeClaims: {},
+      activeSession: null
+    };
+  }
+
+  loadSave() {
+    this.writeBlocked = false;
+    this.migrationPending = false;
+    try {
+      let sourceKey = PROGRESSION_SAVE_KEY;
+      let raw = window.localStorage.getItem(sourceKey);
+      if (raw === null) {
+        sourceKey = '';
+        for (const legacyKey of LEGACY_PROGRESSION_SAVE_KEYS) {
+          raw = window.localStorage.getItem(legacyKey);
+          if (raw !== null) {
+            sourceKey = legacyKey;
+            break;
+          }
+        }
+      }
+      this.storageAvailable = true;
+      if (raw === null) return;
+      const saved = JSON.parse(raw);
+      const migratingLegacySave = sourceKey !== PROGRESSION_SAVE_KEY;
+      const expectedVersion = migratingLegacySave ? 1 : 2;
+      if (!saved || typeof saved !== 'object' || Array.isArray(saved) || saved.version !== expectedVersion) {
+        this.storageAvailable = false;
+        this.writeBlocked = true;
+        return;
+      }
+      this.migrationPending = migratingLegacySave;
+
+      const nonNegative = (value) => Number.isFinite(Number(value)) ? Math.max(0, Number(value)) : 0;
+      const validMeters = (values, length) => Array.from({ length }, (_, index) => nonNegative(Array.isArray(values) ? values[index] : 0));
+      const validIndexList = (values, maximum) => Array.isArray(values)
+        ? [...new Set(values.map(Number).filter((value) => Number.isInteger(value) && value >= 0 && value < maximum))]
+        : [];
+      const validPeriod = (period, key) => {
+        const result = this.createPeriodRecord(key);
+        if (!period || typeof period !== 'object' || period.key !== key) return result;
+        result.meters = nonNegative(period.meters);
+        result.seconds = nonNegative(period.seconds);
+        result.highestSpeedKmh = nonNegative(period.highestSpeedKmh);
+        result.biomes = validIndexList(period.biomes, SEASONS.length);
+        result.vehicles = validIndexList(period.vehicles, VEHICLES.length);
+        result.biomeMeters = validMeters(period.biomeMeters, SEASONS.length);
+        result.vehicleMeters = validMeters(period.vehicleMeters, VEHICLES.length);
+        return result;
+      };
+
+      this.data = this.createDefaultSave();
+      this.data.totalMeters = nonNegative(saved.totalMeters);
+      this.data.totalSeconds = nonNegative(saved.totalSeconds);
+      this.data.longestSessionMeters = nonNegative(saved.longestSessionMeters);
+      this.data.highestSpeedKmh = nonNegative(saved.highestSpeedKmh);
+      this.data.sessionsCompleted = Math.floor(nonNegative(saved.sessionsCompleted));
+      this.data.nightMeters = nonNegative(saved.nightMeters);
+      this.data.rainMeters = nonNegative(saved.rainMeters);
+      this.data.vehicles = validIndexList(saved.vehicles, VEHICLES.length);
+      this.data.biomes = validIndexList(saved.biomes, SEASONS.length);
+      this.data.vehicleMeters = validMeters(saved.vehicleMeters, VEHICLES.length);
+      this.data.biomeMeters = validMeters(saved.biomeMeters, SEASONS.length);
+      this.data.roadTypes = Array.isArray(saved.roadTypes)
+        ? [...new Set(saved.roadTypes.filter((value) => ['open-road', 'bridge', 'tunnel'].includes(value)))]
+        : [];
+      this.data.roadTypeMeters = {
+        'open-road': nonNegative(saved.roadTypeMeters && saved.roadTypeMeters['open-road']),
+        bridge: nonNegative(saved.roadTypeMeters && saved.roadTypeMeters.bridge),
+        tunnel: nonNegative(saved.roadTypeMeters && saved.roadTypeMeters.tunnel)
+      };
+      this.data.qualifiedSessions = migratingLegacySave ? 0 : Math.floor(nonNegative(saved.qualifiedSessions));
+      this.data.milestones = {};
+      DISTANCE_MILESTONES.forEach((milestone) => {
+        const savedMilestone = saved.milestones && saved.milestones[milestone.meters];
+        if (savedMilestone && savedMilestone.unlockedAt) this.data.milestones[milestone.meters] = { unlockedAt: String(savedMilestone.unlockedAt).slice(0, 40) };
+      });
+      this.data.achievements = {};
+      if (!migratingLegacySave) {
+        JOURNEY_ACHIEVEMENTS.forEach((achievement) => {
+          const stamp = saved.achievements && saved.achievements[achievement.id];
+          if (stamp && stamp.unlockedAt) this.data.achievements[achievement.id] = { unlockedAt: String(stamp.unlockedAt).slice(0, 40) };
+        });
+      }
+      const legacyStamps = migratingLegacySave
+        ? LEGACY_ACHIEVEMENTS.map((achievement) => ({ id: achievement.id, unlockedAt: saved.achievements && saved.achievements[achievement.id] && saved.achievements[achievement.id].unlockedAt }))
+        : Array.isArray(saved.legacyAchievements) ? saved.legacyAchievements : [];
+      this.data.legacyAchievements = LEGACY_ACHIEVEMENTS
+        .filter((achievement) => legacyStamps.some((stamp) => stamp && stamp.id === achievement.id && stamp.unlockedAt))
+        .map((achievement) => {
+          const stamp = legacyStamps.find((entry) => entry.id === achievement.id && entry.unlockedAt);
+          return { id: achievement.id, unlockedAt: String(stamp.unlockedAt).slice(0, 40) };
+        });
+      const recentKinds = new Set(['Milestone', 'Achievement', 'Challenge', 'Environment', 'Road', 'Paint']);
+      this.data.recentUnlocks = Array.isArray(saved.recentUnlocks)
+        ? saved.recentUnlocks.filter((item) => item && recentKinds.has(item.kind) && typeof item.title === 'string' && item.unlockedAt)
+          .slice(0, 12)
+          .map((item) => ({
+            kind: item.kind,
+            title: String(item.title).slice(0, 100),
+            unlockedAt: String(item.unlockedAt).slice(0, 40),
+            credits: Math.floor(nonNegative(item.credits)),
+            xp: Math.floor(nonNegative(item.xp))
+          }))
+        : [];
+      this.data.credits = Math.floor(nonNegative(saved.credits));
+      this.data.xp = Math.floor(nonNegative(saved.xp));
+      this.data.ownedPaints = Array.isArray(saved.ownedPaints)
+        ? [...new Set(saved.ownedPaints.filter((id) => JOURNEY_PAINTS.some((paint) => paint.id === id)))]
+        : [];
+      const freePaints = ['#f43f5e', '#38bdf8', '#f59e0b', '#10b981', '#f8fafc'];
+      const allowedPaints = [...freePaints, ...JOURNEY_PAINTS.filter((paint) => this.data.ownedPaints.includes(paint.id)).map((paint) => paint.color)];
+      this.data.selectedPaint = allowedPaints.includes(saved.selectedPaint) ? saved.selectedPaint : '#f43f5e';
+      this.data.daily = validPeriod(saved.daily, localJourneyDayKey());
+      this.data.weekly = validPeriod(saved.weekly, localJourneyWeekKey());
+      const activeClaimPrefixes = [`daily:${this.data.daily.key}:`, `weekly:${this.data.weekly.key}:`];
+      this.data.challengeClaims = saved.challengeClaims && typeof saved.challengeClaims === 'object'
+        ? Object.fromEntries(Object.entries(saved.challengeClaims).filter(([key, value]) => value === true && activeClaimPrefixes.some((prefix) => key.startsWith(prefix))))
+        : {};
+      let recoveredActiveSession = false;
+      if (saved.activeSession && typeof saved.activeSession === 'object') {
+        const recoveredMeters = nonNegative(saved.activeSession.meters);
+        const recoveredSeconds = nonNegative(saved.activeSession.seconds);
+        this.data.longestSessionMeters = Math.max(this.data.longestSessionMeters, recoveredMeters);
+        if (recoveredMeters >= 250 || (!migratingLegacySave && recoveredSeconds >= 45)) this.data.sessionsCompleted += 1;
+        if (recoveredMeters >= QUALIFIED_SESSION_METERS || (!migratingLegacySave && recoveredSeconds >= QUALIFIED_SESSION_SECONDS)) this.data.qualifiedSessions += 1;
+        this.data.activeSession = null;
+        recoveredActiveSession = true;
+      }
+      if (this.migrationPending || recoveredActiveSession) {
+        this.migrationPending = false;
+        this.save();
+      }
+    } catch (error) {
+      // Keep defaults in memory and leave the unreadable value untouched for recovery.
+      this.data = this.createDefaultSave();
+      this.storageAvailable = false;
+      this.writeBlocked = true;
+    }
+  }
+
+  save() {
+    if (this.writeBlocked) {
+      const status = document.getElementById('journeySaveState');
+      if (status) status.textContent = 'Existing save preserved';
+      return;
+    }
+    try {
+      this.data.activeSession = this.sessionOpen
+        ? { meters: this.sessionMeters, seconds: this.sessionSeconds }
+        : null;
+      window.localStorage.setItem(PROGRESSION_SAVE_KEY, JSON.stringify(this.data));
+      this.storageAvailable = true;
+      this.lastSavedAt = Date.now();
+      const status = document.getElementById('journeySaveState');
+      if (status) status.textContent = 'Saved on this device';
+    } catch (error) {
+      this.storageAvailable = false;
+      const status = document.getElementById('journeySaveState');
+      if (status) status.textContent = 'Local save unavailable';
+    }
+  }
+
+  markDirty() {
+    this.saveTimer = Math.max(this.saveTimer, 1);
+  }
+
+  startSession() {
+    if (this.sessionOpen) return;
+    this.sessionMeters = 0;
+    this.sessionSeconds = 0;
+    this.sessionCleanMeters = 0;
+    this.sessionImpacts = 0;
+    this.sessionOpen = true;
+    this.data.activeSession = { meters: 0, seconds: 0 };
+    this.save();
+  }
+
+  finishSession() {
+    if (!this.sessionOpen) return;
+    this.sessionOpen = false;
+    if (this.sessionMeters >= 250 || this.sessionSeconds >= 45) {
+      this.data.sessionsCompleted += 1;
+    }
+    if (this.sessionMeters >= QUALIFIED_SESSION_METERS || this.sessionSeconds >= QUALIFIED_SESSION_SECONDS) {
+      this.data.qualifiedSessions += 1;
+    }
+    this.data.longestSessionMeters = Math.max(this.data.longestSessionMeters, this.sessionMeters);
+    this.data.activeSession = null;
+    this.evaluateProgress();
+    this.save();
+    this.renderJourneyBadge();
+  }
+
+  syncChallengeWindows(shouldSave = true) {
+    const dayKey = localJourneyDayKey();
+    const weekKey = localJourneyWeekKey();
+    let changed = false;
+    if (!this.data.daily || this.data.daily.key !== dayKey) {
+      this.data.daily = this.createPeriodRecord(dayKey);
+      changed = true;
+    }
+    if (!this.data.weekly || this.data.weekly.key !== weekKey) {
+      this.data.weekly = this.createPeriodRecord(weekKey);
+      changed = true;
+    }
+    if (!this.data.challengeClaims || typeof this.data.challengeClaims !== 'object') this.data.challengeClaims = {};
+    if (changed) {
+      const prefixes = [`daily:${this.data.daily.key}:`, `weekly:${this.data.weekly.key}:`];
+      this.data.challengeClaims = Object.fromEntries(Object.entries(this.data.challengeClaims).filter(([key, value]) => value === true && prefixes.some((prefix) => key.startsWith(prefix))));
+    }
+    if (changed && shouldSave) this.save();
+  }
+
+  activeDailyChallenge() {
+    const day = journeyCalendarDayOrdinal(localJourneyDayKey());
+    return DAILY_CHALLENGES[((day % DAILY_CHALLENGES.length) + DAILY_CHALLENGES.length) % DAILY_CHALLENGES.length];
+  }
+
+  activeWeeklyChallenge() {
+    const week = journeyCalendarDayOrdinal(localJourneyWeekKey());
+    return WEEKLY_CHALLENGES[((Math.floor(week / 7) % WEEKLY_CHALLENGES.length) + WEEKLY_CHALLENGES.length) % WEEKLY_CHALLENGES.length];
+  }
+
+  recordMovement(meters, dt, speedMps, vehicleIndex, biomeIndex, weatherIndex, structureType, isOnRoad) {
+    if (!this.sessionOpen || !Number.isFinite(dt) || dt <= 0) return;
+    this.syncChallengeWindows(false);
+    const distance = Number.isFinite(meters) ? Math.max(0, meters) : 0;
+    const kmh = Math.max(0, Number(speedMps) || 0) * 3.6;
+    const drivingDt = distance > 0.001 ? dt : 0;
+    this.sessionMeters += distance;
+    this.sessionSeconds += drivingDt;
+    this.data.totalMeters += distance;
+    this.data.totalSeconds += drivingDt;
+    this.data.longestSessionMeters = Math.max(this.data.longestSessionMeters, this.sessionMeters);
+    this.data.daily.meters += distance;
+    this.data.daily.seconds += drivingDt;
+    this.data.weekly.meters += distance;
+    this.data.weekly.seconds += drivingDt;
+
+    if (distance > 0.01) {
+      this.data.highestSpeedKmh = Math.max(this.data.highestSpeedKmh, kmh);
+      this.data.daily.highestSpeedKmh = Math.max(this.data.daily.highestSpeedKmh, kmh);
+      this.data.weekly.highestSpeedKmh = Math.max(this.data.weekly.highestSpeedKmh, kmh);
+
+      if (Number.isInteger(vehicleIndex) && vehicleIndex >= 0 && vehicleIndex < VEHICLES.length) {
+        this.data.vehicleMeters[vehicleIndex] += distance;
+        this.data.daily.vehicleMeters[vehicleIndex] += distance;
+        this.data.weekly.vehicleMeters[vehicleIndex] += distance;
+        if (this.data.vehicleMeters[vehicleIndex] >= VEHICLE_DRIVE_METERS) this.data.vehicles = this.addUnique(this.data.vehicles, vehicleIndex);
+        if (this.data.daily.vehicleMeters[vehicleIndex] >= VEHICLE_DRIVE_METERS) this.data.daily.vehicles = this.addUnique(this.data.daily.vehicles, vehicleIndex);
+        if (this.data.weekly.vehicleMeters[vehicleIndex] >= VEHICLE_DRIVE_METERS) this.data.weekly.vehicles = this.addUnique(this.data.weekly.vehicles, vehicleIndex);
+      }
+
+      if (Number.isInteger(biomeIndex) && biomeIndex >= 0 && biomeIndex < SEASONS.length) {
+        this.data.biomeMeters[biomeIndex] += distance;
+        this.data.daily.biomeMeters[biomeIndex] += distance;
+        this.data.weekly.biomeMeters[biomeIndex] += distance;
+        if (this.data.daily.biomeMeters[biomeIndex] >= BIOME_DISCOVERY_METERS) this.data.daily.biomes = this.addUnique(this.data.daily.biomes, biomeIndex);
+        if (this.data.weekly.biomeMeters[biomeIndex] >= BIOME_DISCOVERY_METERS) this.data.weekly.biomes = this.addUnique(this.data.weekly.biomes, biomeIndex);
+        if (this.data.biomeMeters[biomeIndex] >= BIOME_DISCOVERY_METERS && !this.data.biomes.includes(biomeIndex)) {
+          this.data.biomes.push(biomeIndex);
+          const biomeName = SEASONS[biomeIndex].name;
+          this.grantReward(25, 25);
+          this.recordRecentUnlock('Environment', biomeName, 25, 25);
+          this.queueNotification({ id: `biome:${biomeIndex}`, priority: 'minor', kicker: 'Environment explored', title: biomeName, icon: '◉', credits: 25, xp: 25 });
+        }
+      }
+      let roadType = null;
+      if (structureType === 'bridge') roadType = 'bridge';
+      else if (structureType === 'tunnel') roadType = 'tunnel';
+      else if (structureType === 'none' && isOnRoad) roadType = 'open-road';
+      if (roadType) {
+        this.data.roadTypeMeters[roadType] += distance;
+        if (this.data.roadTypeMeters[roadType] >= ROAD_DISCOVERY_METERS && !this.data.roadTypes.includes(roadType)) {
+          this.data.roadTypes.push(roadType);
+          const name = roadType === 'open-road' ? 'Open road' : roadType === 'bridge' ? 'Suspension bridge' : 'Mountain tunnel';
+          this.grantReward(20, 20);
+          this.recordRecentUnlock('Road', name, 20, 20);
+          this.queueNotification({ id: `road:${roadType}`, priority: 'minor', kicker: 'Road type discovered', title: name, icon: '⌁', credits: 20, xp: 20 });
+        }
+      }
+      if (weatherIndex === 4) this.data.nightMeters += distance;
+      if (WEATHERS[weatherIndex]?.precip || SEASONS[biomeIndex]?.alwaysRain) this.data.rainMeters += distance;
+      if (this.sessionImpacts === 0) this.sessionCleanMeters += distance;
+    }
+
+    this.evaluateTimer += dt;
+    this.saveTimer += dt;
+    if (this.evaluateTimer >= 0.75) {
+      this.evaluateTimer %= 0.75;
+      this.evaluateProgress();
+    }
+    if (this.saveTimer >= 6) {
+      this.saveTimer = 0;
+      this.save();
+    }
+  }
+
+  addUnique(list, value) {
+    if (!Number.isInteger(value) || value < 0 || list.includes(value)) return list;
+    return [...list, value];
+  }
+
+  recordImpact() {
+    if (!this.sessionOpen) return;
+    this.sessionImpacts += 1;
+    this.sessionCleanMeters = 0;
+  }
+
+  grantReward(credits, xp) {
+    this.data.credits += Math.max(0, Math.floor(credits));
+    this.data.xp += Math.max(0, Math.floor(xp));
+    this.markDirty();
+    this.renderJourneyBadge();
+  }
+
+  recordRecentUnlock(kind, title, credits, xp) {
+    this.data.recentUnlocks.unshift({ kind, title, unlockedAt: new Date().toISOString(), credits, xp });
+    this.data.recentUnlocks = this.data.recentUnlocks.slice(0, 12);
+    this.markDirty();
+  }
+
+  evaluateProgress() {
+    this.syncChallengeWindows(false);
+    DISTANCE_MILESTONES.forEach((milestone) => {
+      if (this.data.totalMeters >= milestone.meters && !this.data.milestones[milestone.meters]) {
+        this.data.milestones[milestone.meters] = { unlockedAt: new Date().toISOString() };
+        this.grantReward(milestone.reward, milestone.xp);
+        this.recordRecentUnlock('Milestone', milestone.title, milestone.reward, milestone.xp);
+        this.queueNotification({ id: `milestone:${milestone.meters}`, priority: milestone.meters >= 25000 ? 'major' : 'normal', kicker: 'Distance milestone', title: milestone.title, icon: '✦', credits: milestone.reward, xp: milestone.xp });
+      }
+    });
+    JOURNEY_ACHIEVEMENTS.forEach((achievement) => {
+      if (!this.data.achievements[achievement.id] && achievement.test(this)) {
+        this.data.achievements[achievement.id] = { unlockedAt: new Date().toISOString() };
+        this.grantReward(achievement.reward, achievement.xp);
+        this.recordRecentUnlock('Achievement', achievement.name, achievement.reward, achievement.xp);
+        const priority = ['Epic', 'Legendary'].includes(achievement.rarity) ? 'major' : 'normal';
+        this.queueNotification({ id: `achievement:${achievement.id}`, priority, kicker: `${achievement.rarity} achievement`, title: achievement.name, icon: achievement.icon, credits: achievement.reward, xp: achievement.xp });
+      }
+    });
+    this.evaluateChallenge(this.activeDailyChallenge(), this.data.daily, 'daily');
+    this.evaluateChallenge(this.activeWeeklyChallenge(), this.data.weekly, 'weekly');
+    this.markDirty();
+    this.renderJourneyBadge();
+  }
+
+  challengeValue(challenge, record) {
+    if (challenge.type === 'distance') return record.meters;
+    if (challenge.type === 'time') return record.seconds;
+    if (challenge.type === 'speed') return record.highestSpeedKmh;
+    if (challenge.type === 'biomes') return record.biomeMeters.filter((meters) => meters >= challenge.perBiome).length;
+    if (challenge.type === 'vehicles') return record.vehicleMeters.filter((meters) => meters >= challenge.perVehicle).length;
+    return 0;
+  }
+
+  evaluateChallenge(challenge, record, period) {
+    const claimKey = `${period}:${record.key}:${challenge.id}`;
+    if (this.data.challengeClaims[claimKey]) return;
+    if (this.challengeValue(challenge, record) < challenge.goal) return;
+    this.data.challengeClaims[claimKey] = true;
+    this.grantReward(challenge.reward, challenge.xp);
+    this.recordRecentUnlock('Challenge', challenge.title, challenge.reward, challenge.xp);
+    this.queueNotification({ id: claimKey, priority: 'normal', kicker: `${period === 'daily' ? 'Daily' : 'Weekly'} challenge complete`, title: challenge.title, icon: challenge.icon, credits: challenge.reward, xp: challenge.xp });
+  }
+
+  levelInfo() {
+    let level = 1;
+    let remaining = this.data.xp;
+    let required = 150;
+    while (remaining >= required && level < 999) {
+      remaining -= required;
+      level += 1;
+      required = 150 + (level - 1) * 75;
+    }
+    return { level, current: remaining, required, progress: Math.min(1, remaining / required) };
+  }
+
+  queueNotification(item) {
+    const priority = ['major', 'normal', 'minor'].includes(item.priority) ? item.priority : 'normal';
+    const bucket = this.notificationBuckets[priority];
+    bucket.count += 1;
+    bucket.credits += Math.max(0, Number(item.credits) || 0);
+    bucket.xp += Math.max(0, Number(item.xp) || 0);
+    if (bucket.count === 1) bucket.icon = item.icon || '✦';
+    if (item.title && bucket.titles.length < 3 && !bucket.titles.includes(item.title)) bucket.titles.push(item.title);
+    if (this.notificationTimer) window.clearTimeout(this.notificationTimer);
+    this.notificationTimer = window.setTimeout(() => this.flushNotifications(), priority === 'major' ? 650 : 1100);
+  }
+
+  scheduleNotificationFlush(delay = 500) {
+    if (this.notificationTimer) window.clearTimeout(this.notificationTimer);
+    this.notificationTimer = window.setTimeout(() => this.flushNotifications(), Math.max(100, delay));
+  }
+
+  flushNotifications() {
+    this.notificationTimer = 0;
+    if (!this.hasPendingNotifications()) return;
+    if (document.hidden || this.notificationActive) {
+      this.scheduleNotificationFlush(700);
+      return;
+    }
+    const cooldownRemaining = 10000 - (Date.now() - this.lastNotificationAt);
+    if (cooldownRemaining > 0) {
+      this.scheduleNotificationFlush(cooldownRemaining);
+      return;
+    }
+    const toast = document.getElementById('journeyUnlockToast');
+    if (!toast) return;
+    const buckets = this.notificationBuckets;
+    this.notificationBuckets = { major: this.createNotificationBucket(), normal: this.createNotificationBucket(), minor: this.createNotificationBucket() };
+    const total = buckets.major.count + buckets.normal.count + buckets.minor.count;
+    if (!total) return;
+    const rankedBuckets = [buckets.major, buckets.normal, buckets.minor].filter((bucket) => bucket.count > 0);
+    const priority = buckets.major.count ? 'major' : buckets.normal.count ? 'normal' : 'minor';
+    const primaryBucket = buckets.major.count ? buckets.major : buckets.normal.count ? buckets.normal : buckets.minor;
+    const names = rankedBuckets.flatMap((bucket) => bucket.titles).slice(0, 2);
+    const summary = names.join(' · ') + (total > names.length ? ` · +${total - names.length} more` : '');
+    const rewardSummary = (buckets.major.credits + buckets.normal.credits + buckets.minor.credits) || (buckets.major.xp + buckets.normal.xp + buckets.minor.xp)
+      ? `+${buckets.major.credits + buckets.normal.credits + buckets.minor.credits} HC · +${buckets.major.xp + buckets.normal.xp + buckets.minor.xp} XP`
+      : '';
+    const singleTitle = total === 1 ? primaryBucket.titles[0] : '';
+    this.notificationActive = true;
+    this.lastNotificationAt = Date.now();
+    document.getElementById('journeyToastIcon').textContent = primaryBucket.icon || '✦';
+    document.getElementById('journeyToastKicker').textContent = priority === 'major' ? 'Major journey unlock' : priority === 'normal' ? 'Journey rewards' : 'New places & roads';
+    document.getElementById('journeyToastTitle').textContent = singleTitle || (priority === 'major' ? `${buckets.major.count} major unlock${buckets.major.count === 1 ? '' : 's'}` : `${total} Journey update${total === 1 ? '' : 's'}`);
+    document.getElementById('journeyToastCopy').textContent = [summary, rewardSummary].filter(Boolean).join(' · ');
+    toast.classList.toggle('compact', priority === 'minor');
+    toast.classList.add('show');
+    this.playUnlockSound();
+    window.setTimeout(() => {
+      toast.classList.remove('show');
+      window.setTimeout(() => {
+        this.notificationActive = false;
+        if (this.hasPendingNotifications()) this.scheduleNotificationFlush(700);
+      }, 300);
+    }, 3600);
+  }
+
+  playUnlockSound() {
+    if (!audio.ctx || audio.ctx.state !== 'running' || audio.muted) return;
+    try {
+      const now = audio.ctx.currentTime;
+      [659.25, 880, 1318.51].forEach((frequency, index) => {
+        const oscillator = audio.ctx.createOscillator();
+        const gain = audio.ctx.createGain();
+        const start = now + index * 0.085;
+        oscillator.type = 'sine';
+        oscillator.frequency.setValueAtTime(frequency, start);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(0.07, start + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.24);
+        oscillator.connect(gain);
+        gain.connect(audio.masterGain);
+        oscillator.start(start);
+        oscillator.stop(start + 0.25);
+      });
+    } catch (error) {}
+  }
+
+  renderJourneyBadge() {
+    const level = this.levelInfo().level;
+    document.querySelectorAll('[data-journey-level]').forEach((node) => { node.textContent = level; });
+  }
+
+  openDashboard() {
+    const overlay = document.getElementById('journeyOverlay');
+    const wasPaused = state.paused;
+    this.returnFocusElement = document.activeElement;
+    if (state.started) state.paused = true;
+    overlay.dataset.wasPaused = wasPaused ? 'true' : 'false';
+    overlay.classList.add('active');
+    overlay.setAttribute('aria-hidden', 'false');
+    this.renderDashboard();
+    window.setTimeout(() => document.getElementById('btnCloseProgression').focus(), 0);
+  }
+
+  closeDashboard() {
+    const overlay = document.getElementById('journeyOverlay');
+    if (!overlay.classList.contains('active')) return;
+    overlay.classList.remove('active');
+    overlay.setAttribute('aria-hidden', 'true');
+    if (state.started && overlay.dataset.wasPaused !== 'true') state.paused = false;
+    const previous = this.returnFocusElement;
+    this.returnFocusElement = null;
+    const returnFocus = previous && previous.isConnected && previous.getClientRects().length > 0
+      ? previous
+      : document.querySelector('#hudContainer.active:not(.zen-hidden) #btnOpenProgression')
+        || document.getElementById('btnOpenProgressionSplash');
+    if (returnFocus) returnFocus.focus();
+  }
+
+  renderDashboard() {
+    this.syncChallengeWindows(true);
+    this.renderOverview();
+    this.renderAchievements();
+    this.renderChallenges();
+    this.renderGarage();
+    this.renderJourneyBadge();
+    const status = document.getElementById('journeySaveState');
+    if (status) status.textContent = this.storageAvailable
+      ? 'Saved on this device'
+      : this.writeBlocked ? 'Existing save preserved · saving paused' : 'Local save unavailable';
+  }
+
+  buildLevelCard() {
+    const level = this.levelInfo();
+    const card = createJourneyNode('div', 'journey-level-card');
+    card.append(createJourneyNode('div', 'journey-level-mark', String(level.level)));
+    const details = createJourneyNode('div');
+    details.append(createJourneyNode('div', 'journey-level-label', 'Driver level'));
+    details.append(createJourneyNode('div', 'journey-level-name', level.level >= 20 ? 'Horizon Keeper' : level.level >= 10 ? 'Open Road Regular' : 'Road Seeker'));
+    const xpRow = createJourneyNode('div', 'journey-xp-row');
+    xpRow.append(createJourneyNode('span', '', `${Math.floor(level.current)} / ${level.required} XP`));
+    xpRow.append(createJourneyNode('span', '', `LEVEL ${level.level + 1}`));
+    details.append(xpRow);
+    const progress = createJourneyNode('div', 'journey-progress-track');
+    const fill = createJourneyNode('div', 'journey-progress-fill');
+    fill.style.width = `${(level.progress * 100).toFixed(1)}%`;
+    progress.append(fill);
+    details.append(progress);
+    card.append(details);
+    const credits = createJourneyNode('div', 'journey-credit-block');
+    credits.append(createJourneyNode('div', 'journey-credit-value', `${this.data.credits} HC`));
+    credits.append(createJourneyNode('div', 'journey-credit-label', 'Horizon Credits'));
+    card.append(credits);
+    return card;
+  }
+
+  buildStat(label, value, note = '') {
+    const card = createJourneyNode('div', 'journey-stat');
+    card.append(createJourneyNode('div', 'journey-stat-label', label));
+    card.append(createJourneyNode('div', 'journey-stat-value', value));
+    if (note) card.append(createJourneyNode('div', 'journey-stat-note', note));
+    return card;
+  }
+
+  buildSectionHeading(title, detail = '') {
+    const row = createJourneyNode('div', 'journey-section-heading');
+    row.append(createJourneyNode('h3', '', title));
+    if (detail) row.append(createJourneyNode('span', '', detail));
+    return row;
+  }
+
+  renderOverview() {
+    const panel = document.getElementById('journeyPanelOverview');
+    panel.replaceChildren(this.buildLevelCard());
+    const unlockedCount = Object.keys(this.data.achievements).length;
+    const stats = createJourneyNode('div', 'journey-stats-grid');
+    stats.append(this.buildStat('Total distance', formatJourneyDistance(this.data.totalMeters), 'Lifetime on this device'));
+    stats.append(this.buildStat('This session', formatJourneyDistance(this.sessionMeters), this.sessionOpen ? 'Current drive' : 'Begin a drive to start'));
+    stats.append(this.buildStat('Longest session', formatJourneyDistance(this.data.longestSessionMeters), 'Single driving session'));
+    stats.append(this.buildStat('Driving time', formatJourneyTime(this.data.totalSeconds), 'Active time behind the wheel'));
+    stats.append(this.buildStat('Top speed', `${Math.round(this.data.highestSpeedKmh)} km/h`, 'Highest recorded speed'));
+    stats.append(this.buildStat('Sessions', String(this.data.sessionsCompleted), `${this.data.qualifiedSessions} substantial · 2.5 km or 5 min`));
+    stats.append(this.buildStat('Vehicles', `${this.data.vehicles.length} / ${VEHICLES.length}`, 'Counts after 500 m in a vehicle'));
+    stats.append(this.buildStat('Environments', `${this.data.biomes.length} / ${SEASONS.length}`, 'Counts after 1 km in an environment'));
+    stats.append(this.buildStat('Achievements', `${unlockedCount} / ${JOURNEY_ACHIEVEMENTS.length}`, `${this.data.legacyAchievements.length} earlier records preserved`));
+    panel.append(this.buildSectionHeading('Your road, so far', 'Distance is measured from actual vehicle movement'));
+    panel.append(stats);
+
+    const columns = createJourneyNode('div', 'journey-two-col');
+    const milestones = createJourneyNode('div', 'journey-inset');
+    milestones.append(this.buildSectionHeading('Distance markers', 'HC + XP at every horizon'));
+    const markerList = createJourneyNode('div', 'journey-marker-list');
+    DISTANCE_MILESTONES.forEach((milestone) => {
+      const done = Boolean(this.data.milestones[milestone.meters]);
+      const row = createJourneyNode('div', `journey-marker-row${done ? ' is-done' : ''}`);
+      row.append(createJourneyNode('div', 'journey-marker-icon', done ? '✓' : '·'));
+      const text = createJourneyNode('div');
+      text.append(createJourneyNode('div', 'journey-marker-name', milestone.name));
+      text.append(createJourneyNode('div', 'journey-marker-distance', formatJourneyDistance(milestone.meters)));
+      row.append(text);
+      row.append(createJourneyNode('div', 'journey-marker-reward', `+${milestone.reward} HC`));
+      markerList.append(row);
+    });
+    milestones.append(markerList);
+
+    const explore = createJourneyNode('div', 'journey-inset');
+    explore.append(this.buildSectionHeading('Places & roads', `${this.data.biomes.length} biomes · ${this.data.roadTypes.length} road types`));
+    explore.append(createJourneyNode('p', 'journey-stat-note', 'Each new environment is discovered after 1 km of actual driving there.'));
+    const biomeTags = createJourneyNode('div', 'journey-explore-tags');
+    SEASONS.forEach((season, index) => {
+      const tag = createJourneyNode('span', `journey-tag${this.data.biomes.includes(index) ? ' is-found' : ''}`, season.short);
+      biomeTags.append(tag);
+    });
+    explore.append(biomeTags);
+    explore.append(this.buildSectionHeading('Road types', ''));
+    const roadTags = createJourneyNode('div', 'journey-explore-tags');
+    [
+      ['open-road', 'Open road'],
+      ['bridge', 'Bridge'],
+      ['tunnel', 'Tunnel']
+    ].forEach(([id, name]) => roadTags.append(createJourneyNode('span', `journey-tag${this.data.roadTypes.includes(id) ? ' is-found' : ''}`, name)));
+    explore.append(roadTags);
+    columns.append(milestones, explore);
+    panel.append(columns);
+
+    panel.append(this.buildSectionHeading('Recent journey rewards', this.data.recentUnlocks.length ? 'Latest twelve saved locally' : 'Your first reward is waiting'));
+    const recentList = createJourneyNode('div', 'journey-achievement-list');
+    if (!this.data.recentUnlocks.length) recentList.append(createJourneyNode('div', 'journey-empty', 'Drive a little, explore at your own pace, and your first reward will appear here.'));
+    this.data.recentUnlocks.slice(0, 6).forEach((item) => recentList.append(this.buildRecentUnlockCard(item)));
+    panel.append(recentList);
+    panel.append(createJourneyNode('p', 'journey-storage-note', 'Progress is saved in this browser on this device. It is not synced to an account or cloud save.'));
+  }
+
+  buildAchievementCard(item) {
+    const unlocked = Boolean(this.data.achievements[item.id]);
+    const card = createJourneyNode('article', `journey-achievement-card${unlocked ? ' unlocked' : ''}`);
+    card.append(createJourneyNode('div', 'journey-achievement-icon', unlocked ? item.icon : '◇'));
+    const details = createJourneyNode('div');
+    details.append(createJourneyNode('div', 'journey-achievement-name', item.name));
+    details.append(createJourneyNode('div', 'journey-achievement-desc', item.description));
+    const meta = createJourneyNode('div', 'journey-achievement-meta');
+    meta.append(createJourneyNode('span', `journey-rarity ${item.rarity.toLowerCase()}`, item.rarity));
+    meta.append(createJourneyNode('span', 'journey-achievement-reward', `+${item.reward} HC · +${item.xp} XP`));
+    details.append(meta);
+    if (unlocked) {
+      const date = new Date(this.data.achievements[item.id].unlockedAt);
+      details.append(createJourneyNode('div', 'journey-achievement-date', Number.isNaN(date.getTime()) ? 'Unlocked' : `Unlocked ${date.toLocaleDateString()}`));
+    }
+    card.append(details);
+    return card;
+  }
+
+  buildLegacyAchievementCard(item) {
+    const stamp = this.data.legacyAchievements.find((entry) => entry.id === item.id);
+    const card = createJourneyNode('article', 'journey-achievement-card unlocked');
+    card.append(createJourneyNode('div', 'journey-achievement-icon', item.icon));
+    const details = createJourneyNode('div');
+    details.append(createJourneyNode('div', 'journey-achievement-name', item.name));
+    details.append(createJourneyNode('div', 'journey-achievement-desc', 'Earned before the rebalance. Its original reward remains in your saved balance.'));
+    const meta = createJourneyNode('div', 'journey-achievement-meta');
+    meta.append(createJourneyNode('span', `journey-rarity ${item.rarity.toLowerCase()}`, `Earlier · ${item.rarity}`));
+    meta.append(createJourneyNode('span', 'journey-achievement-reward', `+${item.reward} HC · +${item.xp} XP · already claimed`));
+    details.append(meta);
+    const date = new Date(stamp && stamp.unlockedAt);
+    details.append(createJourneyNode('div', 'journey-achievement-date', !stamp || Number.isNaN(date.getTime()) ? 'Previously earned' : `Unlocked ${date.toLocaleDateString()}`));
+    card.append(details);
+    return card;
+  }
+
+  buildRecentUnlockCard(item) {
+    const icons = { Milestone: '✦', Achievement: '◇', Challenge: '⌁', Environment: '◉', Road: '⌁', Paint: '◈' };
+    const card = createJourneyNode('article', 'journey-achievement-card unlocked');
+    card.append(createJourneyNode('div', 'journey-achievement-icon', icons[item.kind] || '✦'));
+    const details = createJourneyNode('div');
+    details.append(createJourneyNode('div', 'journey-achievement-name', item.title));
+    const date = new Date(item.unlockedAt);
+    const dateText = Number.isNaN(date.getTime()) ? '' : ` · ${date.toLocaleDateString()}`;
+    details.append(createJourneyNode('div', 'journey-achievement-desc', `${item.kind}${dateText}`));
+    const meta = createJourneyNode('div', 'journey-achievement-meta');
+    if (item.credits || item.xp) meta.append(createJourneyNode('span', 'journey-achievement-reward', `+${item.credits} HC · +${item.xp} XP`));
+    else meta.append(createJourneyNode('span', 'journey-achievement-reward', 'Cosmetic finish unlocked'));
+    details.append(meta);
+    card.append(details);
+    return card;
+  }
+
+  renderAchievements() {
+    const panel = document.getElementById('journeyPanelAchievements');
+    panel.replaceChildren(this.buildSectionHeading('The Journey Collection', `${Object.keys(this.data.achievements).length} unlocked`));
+    const list = createJourneyNode('div', 'journey-achievement-list');
+    JOURNEY_ACHIEVEMENTS.forEach((item) => list.append(this.buildAchievementCard(item)));
+    panel.append(list);
+    panel.append(this.buildSectionHeading('Earlier Journey Records', `${this.data.legacyAchievements.length} preserved from the previous system`));
+    if (this.data.legacyAchievements.length) {
+      const legacyList = createJourneyNode('div', 'journey-achievement-list');
+      LEGACY_ACHIEVEMENTS.filter((item) => this.data.legacyAchievements.some((record) => record.id === item.id))
+        .forEach((item) => legacyList.append(this.buildLegacyAchievementCard(item)));
+      panel.append(legacyList);
+    } else {
+      panel.append(createJourneyNode('p', 'journey-stat-note', 'Any achievements already earned before the rebalance will be kept here with their original reward.'));
+    }
+  }
+
+  buildChallengeCard(challenge, record, period) {
+    const progress = this.challengeValue(challenge, record);
+    const ratio = Math.min(1, progress / challenge.goal);
+    const claimKey = `${period}:${record.key}:${challenge.id}`;
+    const complete = Boolean(this.data.challengeClaims[claimKey]);
+    const card = createJourneyNode('article', 'journey-challenge-card');
+    card.append(createJourneyNode('div', 'journey-challenge-icon', challenge.icon));
+    const details = createJourneyNode('div');
+    details.append(createJourneyNode('div', 'journey-challenge-name', challenge.title));
+    details.append(createJourneyNode('div', 'journey-challenge-desc', challenge.description));
+    const progressWrap = createJourneyNode('div', 'journey-challenge-progress journey-progress-track');
+    const fill = createJourneyNode('div', 'journey-progress-fill');
+    fill.style.width = `${(ratio * 100).toFixed(1)}%`;
+    if (complete) fill.style.background = 'linear-gradient(90deg, #34d399, #a7f3d0)';
+    progressWrap.append(fill);
+    details.append(progressWrap);
+    const foot = createJourneyNode('div', 'journey-challenge-foot');
+    let progressText = '';
+    if (challenge.type === 'distance') progressText = `${formatJourneyDistance(progress)} / ${challenge.target}`;
+    else if (challenge.type === 'time') progressText = `${formatJourneyTime(progress)} / ${challenge.target}`;
+    else if (challenge.type === 'speed') progressText = `${Math.floor(progress)} / ${challenge.target}`;
+    else progressText = `${Math.min(progress, challenge.goal)} / ${challenge.target}`;
+    foot.append(createJourneyNode('span', '', progressText));
+    foot.append(createJourneyNode('span', complete ? 'journey-complete-label' : '', complete ? 'Complete' : `${period === 'daily' ? 'Resets' : 'Week of'} ${record.key}`));
+    details.append(foot);
+    card.append(details);
+    const reward = createJourneyNode('div', 'journey-challenge-reward', `+${challenge.reward} HC`);
+    card.append(reward);
+    return card;
+  }
+
+  renderChallenges() {
+    this.syncChallengeWindows(true);
+    const panel = document.getElementById('journeyPanelChallenges');
+    panel.replaceChildren(this.buildSectionHeading('Easygoing goals', 'Optional · rewards are automatic'));
+    panel.append(createJourneyNode('p', 'journey-stat-note', 'There is no penalty for skipping a challenge. Progress follows the miles you naturally drive.'));
+    panel.append(this.buildSectionHeading('Today', 'Local calendar day'));
+    const dailyList = createJourneyNode('div', 'journey-challenge-list');
+    dailyList.append(this.buildChallengeCard(this.activeDailyChallenge(), this.data.daily, 'daily'));
+    panel.append(dailyList);
+    panel.append(this.buildSectionHeading('This week', 'Resets each Monday'));
+    const weeklyList = createJourneyNode('div', 'journey-challenge-list');
+    weeklyList.append(this.buildChallengeCard(this.activeWeeklyChallenge(), this.data.weekly, 'weekly'));
+    panel.append(weeklyList);
+  }
+
+  renderGarage() {
+    const panel = document.getElementById('journeyPanelGarage');
+    panel.replaceChildren(this.buildSectionHeading('Vehicle Collection', 'Factory finishes'));
+    panel.append(createJourneyNode('p', 'journey-stat-note', 'Each vehicle has its own fixed finish.'));
+    const list = createJourneyNode('div', 'journey-vehicle-list');
+    VEHICLES.forEach((vehicle, index) => {
+      const finish = VEHICLE_FINISHES[index];
+      const card = createJourneyNode('div', 'journey-vehicle-card');
+      const chip = createJourneyNode('span', 'journey-vehicle-chip');
+      chip.style.background = finish.color;
+      chip.setAttribute('aria-hidden', 'true');
+      const details = createJourneyNode('div');
+      details.append(createJourneyNode('div', 'journey-vehicle-name', vehicle.short));
+      details.append(createJourneyNode('div', 'journey-vehicle-note', finish.name));
+      card.append(chip, details);
+      list.append(card);
+    });
+    panel.append(list);
+  }
+
+}
+
+const progression = new ProgressionManager();
+
+document.querySelectorAll('[data-journey-tab]').forEach((tab) => {
+  tab.addEventListener('click', () => {
+    const target = tab.dataset.journeyTab;
+    document.querySelectorAll('[data-journey-tab]').forEach((item) => {
+      const selected = item === tab;
+      item.setAttribute('aria-selected', selected ? 'true' : 'false');
+      item.tabIndex = selected ? 0 : -1;
+    });
+    document.querySelectorAll('[data-journey-panel]').forEach((panel) => { panel.hidden = panel.dataset.journeyPanel !== target; });
+  });
+  tab.addEventListener('keydown', (event) => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    const tabs = [...document.querySelectorAll('[data-journey-tab]')];
+    let nextIndex = tabs.indexOf(tab);
+    if (event.key === 'Home') nextIndex = 0;
+    else if (event.key === 'End') nextIndex = tabs.length - 1;
+    else nextIndex = (nextIndex + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+    tabs[nextIndex].focus();
+    tabs[nextIndex].click();
+  });
+});
+
+document.getElementById('btnOpenProgression').addEventListener('click', () => progression.openDashboard());
+document.getElementById('btnOpenProgressionSplash').addEventListener('click', () => progression.openDashboard());
+document.getElementById('btnCloseProgression').addEventListener('click', () => progression.closeDashboard());
+document.getElementById('journeyOverlay').addEventListener('click', (event) => {
+  if (event.target.id === 'journeyOverlay') progression.closeDashboard();
+});
+document.getElementById('journeyOverlay').addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    event.stopPropagation();
+    progression.closeDashboard();
+    return;
+  }
+  if (event.key !== 'Tab') return;
+  const overlay = event.currentTarget;
+  const focusable = [...overlay.querySelectorAll('button:not(:disabled), [href], [tabindex]:not([tabindex="-1"])')]
+    .filter((element) => !element.closest('[hidden]') && element.getClientRects().length > 0);
+  if (!focusable.length) return;
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+});
+
+window.addEventListener('pagehide', () => progression.finishSession());
+window.addEventListener('storage', (event) => {
+  if (event.key !== PROGRESSION_SAVE_KEY) return;
+  progression.loadSave();
+  progression.renderJourneyBadge();
+  if (document.getElementById('journeyOverlay').classList.contains('active')) progression.renderDashboard();
+});
 
 // Unlock & resume WebAudio on ANY user interaction anywhere on the page
 ['pointerdown', 'keydown', 'touchstart', 'click'].forEach((evtName) => {
@@ -4099,64 +5568,67 @@ class PlayerVehicle {
     this.scene.add(this.root);
 
     this.paintMat = new THREE.MeshPhysicalMaterial({
-      color: state.paintColor,
-      emissive: state.paintColor,
-      emissiveIntensity: 0.25,
-      roughness: 0.08,
-      metalness: 0.14,
+      color: VEHICLE_FINISHES[state.vehicleIdx].color,
+      emissive: 0x000000,
+      emissiveIntensity: 0,
+      roughness: 0.19,
+      metalness: 0.42,
       clearcoat: 1.0,
-      clearcoatRoughness: 0.04,
-      reflectivity: 1.0,
+      clearcoatRoughness: 0.12,
+      reflectivity: 0.62,
       envMap: carEnvCubeMap,
-      envMapIntensity: 1.85
+      envMapIntensity: 0.9
     });
     this.carbonMat = new THREE.MeshPhysicalMaterial({
-      color: 0x334155,
-      emissive: 0x1e293b,
-      emissiveIntensity: 0.15,
-      roughness: 0.18,
-      metalness: 0.30,
-      clearcoat: 0.85,
+      color: 0x18212b,
+      emissive: 0x000000,
+      emissiveIntensity: 0,
+      roughness: 0.34,
+      metalness: 0.42,
+      clearcoat: 0.72,
       envMap: carEnvCubeMap,
-      envMapIntensity: 1.45
+      envMapIntensity: 0.7
     });
     this.glassMat = new THREE.MeshPhysicalMaterial({
-      color: 0x1e3a5f,
-      emissive: 0x0ea5e9,
-      emissiveIntensity: 0.14,
-      roughness: 0.04,
-      metalness: 0.22,
-      clearcoat: 1.0,
+      color: 0x183349,
+      roughness: 0.16,
+      metalness: 0.30,
+      clearcoat: 0.95,
+      clearcoatRoughness: 0.12,
       envMap: carEnvCubeMap,
-      envMapIntensity: 1.95,
-      transparent: true,
-      opacity: 0.88
+      envMapIntensity: 0.9,
+      side: THREE.DoubleSide
     });
-    this.wheelMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.65 });
+    this.wheelMat = new THREE.MeshStandardMaterial({ color: 0x0c1016, roughness: 0.88 });
     this.rimMat = new THREE.MeshPhysicalMaterial({
-      color: 0xffffff,
-      emissive: 0x94a3b8,
-      emissiveIntensity: 0.22,
-      roughness: 0.08,
-      metalness: 0.60,
-      clearcoat: 1.0,
+      color: 0xb8c4d2,
+      emissive: 0x000000,
+      emissiveIntensity: 0,
+      roughness: 0.28,
+      metalness: 0.82,
+      clearcoat: 0.7,
       envMap: carEnvCubeMap,
-      envMapIntensity: 1.9
+      envMapIntensity: 0.9
     });
+    this.brakeMat = new THREE.MeshStandardMaterial({ color: 0x717b87, roughness: 0.42, metalness: 0.78 });
+    this.caliperMat = new THREE.MeshStandardMaterial({ color: 0xd04b4f, roughness: 0.4, metalness: 0.35 });
+    this.trimMat = new THREE.MeshStandardMaterial({ color: 0x111820, roughness: 0.58, metalness: 0.3 });
+    this.seatMat = new THREE.MeshStandardMaterial({ color: 0x202a35, roughness: 0.76, metalness: 0.05 });
+    this.frameMat = new THREE.MeshStandardMaterial({ color: 0x465362, roughness: 0.34, metalness: 0.78 });
     this.headlightMat = new THREE.MeshStandardMaterial({
       color: 0xffffff,
-      emissive: 0xe0f2fe,
-      emissiveIntensity: 2.2
+      emissive: 0xd8efff,
+      emissiveIntensity: 1.25
     });
     this.tailLightMat = new THREE.MeshStandardMaterial({
       color: 0xff1e42,
       emissive: 0xff1e42,
-      emissiveIntensity: 1.6
+      emissiveIntensity: 1.15
     });
     this.neonAccentMat = new THREE.MeshStandardMaterial({
       color: 0x38bdf8,
       emissive: 0x38bdf8,
-      emissiveIntensity: 2.5
+      emissiveIntensity: 0.72
     });
 
     this.dashCanvas = document.createElement('canvas');
@@ -4170,6 +5642,7 @@ class PlayerVehicle {
     this.spotLights = [];
     this.steeringWheel = null;
     this.cabinMesh = null;
+    this.bikeSteeringGroup = null;
 
     this.setupLights();
     this.buildDriverCockpit();
@@ -4221,7 +5694,7 @@ class PlayerVehicle {
     const rimMesh = new THREE.Mesh(rimGeo, leatherMat);
     this.steeringWheel.add(rimMesh);
 
-    const hubMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.03, 14), this.paintMat);
+    const hubMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.03, 14), this.carbonMat);
     hubMesh.rotation.x = Math.PI / 2;
     this.steeringWheel.add(hubMesh);
 
@@ -4420,278 +5893,642 @@ class PlayerVehicle {
     if (btn) btn.classList.toggle('active-pill', enabled);
   }
 
-  setPaintColor(hexStr) {
-    state.paintColor = hexStr;
-    this.paintMat.color.set(hexStr);
-    this.paintMat.emissive.set(hexStr);
+  addVehiclePart(geometry, material, position = [0, 0, 0], parent = this.chassis, rotation = [0, 0, 0]) {
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.position.set(position[0], position[1], position[2]);
+    mesh.rotation.set(rotation[0], rotation[1], rotation[2]);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    parent.add(mesh);
+    return mesh;
   }
 
-  createWheelAssembly(radius = 0.38, width = 0.32) {
-    const wGroup = new THREE.Group();
-    const tireGeo = new THREE.CylinderGeometry(radius, radius, width, 22);
-    tireGeo.rotateZ(Math.PI / 2);
-    const tire = new THREE.Mesh(tireGeo, this.wheelMat);
+  addVehicleRod(parent, start, end, radius, material, segments = 8) {
+    const startPoint = new THREE.Vector3(start[0], start[1], start[2]);
+    const endPoint = new THREE.Vector3(end[0], end[1], end[2]);
+    const direction = endPoint.clone().sub(startPoint);
+    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, direction.length(), segments), material);
+    mesh.position.copy(startPoint.add(endPoint).multiplyScalar(0.5));
+    mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction.normalize());
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    parent.add(mesh);
+    return mesh;
+  }
+
+  createWheelAssembly(radius = 0.38, width = 0.28, spokeCount = 7) {
+    const wheel = new THREE.Group();
+    const profile = [
+      [0.58, -0.47], [0.72, -0.50], [0.86, -0.48], [0.95, -0.39],
+      [0.99, -0.24], [1.00, -0.10], [1.00, 0.10], [0.99, 0.24],
+      [0.95, 0.39], [0.86, 0.48], [0.72, 0.50], [0.58, 0.47]
+    ].map(([r, x]) => new THREE.Vector2(r * radius, x * width));
+    const tireGeometry = new THREE.LatheGeometry(profile, 32);
+    tireGeometry.rotateZ(Math.PI / 2);
+    const tire = new THREE.Mesh(tireGeometry, this.wheelMat);
     tire.castShadow = true;
-    wGroup.add(tire);
+    wheel.add(tire);
 
-    const rotorGeo = new THREE.CylinderGeometry(radius * 0.54, radius * 0.54, width * 0.76, 18);
-    rotorGeo.rotateZ(Math.PI / 2);
-    const rotor = new THREE.Mesh(rotorGeo, this.carbonMat);
-    wGroup.add(rotor);
-
-    const rimRing = new THREE.Mesh(
-      new THREE.TorusGeometry(radius * 0.58, radius * 0.045, 8, 28),
-      this.rimMat
-    );
-    rimRing.rotation.y = Math.PI / 2;
-    wGroup.add(rimRing);
-
-    for (let i = 0; i < 7; i++) {
-      const angle = (i / 7) * Math.PI * 2;
-      const spoke = new THREE.Mesh(
-        new THREE.BoxGeometry(width * 0.82, radius * 0.48, radius * 0.075),
-        this.rimMat
-      );
-      spoke.position.set(
-        0,
-        Math.cos(angle) * radius * 0.29,
-        Math.sin(angle) * radius * 0.29
-      );
-      spoke.rotation.x = angle;
-      wGroup.add(spoke);
+    const rotorGeometry = new THREE.CylinderGeometry(radius * 0.48, radius * 0.48, width * 0.52, 24);
+    rotorGeometry.rotateZ(Math.PI / 2);
+    wheel.add(new THREE.Mesh(rotorGeometry, this.brakeMat));
+    for (const side of [-1, 1]) {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(radius * 0.59, radius * 0.045, 8, 32), this.rimMat);
+      ring.rotation.y = Math.PI / 2;
+      ring.position.x = side * width * 0.46;
+      wheel.add(ring);
     }
-
-    const hubGeo = new THREE.CylinderGeometry(radius * 0.19, radius * 0.19, width + 0.025, 16);
-    hubGeo.rotateZ(Math.PI / 2);
-    wGroup.add(new THREE.Mesh(hubGeo, this.rimMat));
-    return wGroup;
+    const spokeGeometry = new THREE.BoxGeometry(width * 0.82, radius * 0.43, radius * 0.055);
+    const spokes = new THREE.InstancedMesh(spokeGeometry, this.rimMat, spokeCount);
+    const pose = new THREE.Object3D();
+    for (let i = 0; i < spokeCount; i++) {
+      const angle = i * Math.PI * 2 / spokeCount;
+      pose.position.set(0, Math.cos(angle) * radius * 0.31, Math.sin(angle) * radius * 0.31);
+      pose.rotation.set(angle, 0, 0);
+      pose.updateMatrix();
+      spokes.setMatrixAt(i, pose.matrix);
+    }
+    spokes.instanceMatrix.needsUpdate = true;
+    spokes.castShadow = true;
+    wheel.add(spokes);
+    const hubGeometry = new THREE.CylinderGeometry(radius * 0.17, radius * 0.17, width * 0.98, 16);
+    hubGeometry.rotateZ(Math.PI / 2);
+    wheel.add(new THREE.Mesh(hubGeometry, this.rimMat));
+    for (const side of [-1, 1]) {
+      this.addVehiclePart(new THREE.BoxGeometry(width * 0.12, radius * 0.28, radius * 0.18),
+        this.caliperMat, [side * width * 0.32, radius * 0.10, radius * 0.37], wheel);
+    }
+    return wheel;
   }
 
-  buildModernCarModel(typeIdx) {
+  sampleCarSection(stations, z) {
+    const last = stations.length - 1;
+    if (z <= stations[0][0]) return stations[0].slice(1);
+    if (z >= stations[last][0]) return stations[last].slice(1);
+    let i = 0;
+    while (i < last - 1 && z > stations[i + 1][0]) i++;
+    const a = stations[i], b = stations[i + 1];
+    const before = stations[Math.max(0, i - 1)], after = stations[Math.min(last, i + 2)];
+    const span = b[0] - a[0], t = (z - a[0]) / span;
+    const t2 = t * t, t3 = t2 * t;
+    const values = [];
+    for (let k = 1; k < a.length; k++) {
+      const m0 = (b[k] - before[k]) / (b[0] - before[0]) * span;
+      const m1 = (after[k] - a[k]) / (after[0] - a[0]) * span;
+      const value = (2 * t3 - 3 * t2 + 1) * a[k] + (t3 - 2 * t2 + t) * m0
+        + (-2 * t3 + 3 * t2) * b[k] + (t3 - t2) * m1;
+      values.push(Math.max(Math.min(a[k], b[k]), Math.min(Math.max(a[k], b[k]), value)));
+    }
+    return values;
+  }
+
+  vehicleSurface(rows, material, closed = false, caps = false, parent = this.chassis) {
+    const positions = [], indices = [], count = rows[0].length;
+    for (const row of rows) for (const point of row) positions.push(...point);
+    for (let i = 0; i < rows.length - 1; i++) {
+      for (let j = 0; j < (closed ? count : count - 1); j++) {
+        const next = (j + 1) % count;
+        const a = i * count + j, b = (i + 1) * count + j;
+        const c = i * count + next, d = (i + 1) * count + next;
+        indices.push(a, b, c, b, d, c);
+      }
+    }
+    if (caps && closed) {
+      for (const end of [0, rows.length - 1]) {
+        const row = rows[end], start = positions.length / 3;
+        const center = [0, 0, 0];
+        for (const p of row) {
+          positions.push(...p);
+          for (let k = 0; k < 3; k++) center[k] += p[k] / count;
+        }
+        const middle = positions.length / 3;
+        positions.push(...center);
+        for (let j = 0; j < count; j++) {
+          const a = start + j, b = start + (j + 1) % count;
+          if (end === 0) indices.push(a, b, middle);
+          else indices.push(b, a, middle);
+        }
+      }
+    }
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    geometry.setIndex(indices);
+    geometry.computeVertexNormals();
+    geometry.computeBoundingSphere();
+    return this.addVehiclePart(geometry, material, [0, 0, 0], parent);
+  }
+
+  vehicleTube(points, radius, material, parent = this.chassis) {
+    const curve = new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p)));
+    return this.addVehiclePart(new THREE.TubeGeometry(curve, Math.max(12, points.length * 2), radius, 8, false),
+      material, [0, 0, 0], parent);
+  }
+
+  vehicleEllipsoid(material, position, scale, parent = this.chassis) {
+    const mesh = this.addVehiclePart(new THREE.SphereGeometry(1, 24, 14), material, position, parent);
+    mesh.scale.set(...scale);
+    return mesh;
+  }
+
+  carBodyRow(spec, z) {
+    const [width, shoulderValue, crown, sill] = this.sampleCarSection(spec.body, z);
+    const w = spec.width * 0.5 * width, worldZ = z * spec.length * 0.5;
+    let edge = sill;
+    for (const wheelZ of [spec.frontWheelZ, -spec.rearWheelZ]) {
+      const d = Math.abs(worldZ - wheelZ), r = spec.radius + 0.045;
+      if (d < r) edge = Math.max(edge, spec.radius + Math.sqrt(r * r - d * d));
+    }
+    const shoulder = Math.max(shoulderValue, edge + 0.038);
+    const mid = edge + (shoulder - edge) * 0.52;
+    const half = [
+      [-w * 0.63, sill - 0.035], [-w * 0.965, edge], [-w, mid],
+      [-w * 0.98, shoulder], [-w * 0.86, shoulder + 0.025],
+      [-w * 0.64, shoulder * 0.42 + crown * 0.58], [-w * 0.32, crown + 0.008]
+    ];
+    const row = [...half, [0, crown + 0.015], ...half.slice().reverse().map(([x, y]) => [-x, y])];
+    return row.map(([x, y]) => [x, y, worldZ]);
+  }
+
+  carCanopyPoint(spec, z, angle, offset = 0) {
+    const [width, base, top] = this.sampleCarSection(spec.canopy, z);
+    const x = spec.width * 0.5 * width * Math.sin(angle);
+    const y = base + (top - base) * Math.pow(Math.max(0, Math.cos(angle)), 0.72);
+    return [x + Math.sin(angle) * offset, y + offset, z * spec.length * 0.5];
+  }
+
+  addCarCanopy(spec) {
+    this.cabinMesh = new THREE.Group();
+    this.chassis.add(this.cabinMesh);
+    const start = spec.canopy[0][0], end = spec.canopy[spec.canopy.length - 1][0];
+    const rows = [];
+    for (let i = 0; i <= 32; i++) {
+      const z = start + (end - start) * i / 32, row = [];
+      for (let j = 0; j <= 20; j++) row.push(this.carCanopyPoint(spec, z, -Math.PI / 2 + Math.PI * j / 20));
+      rows.push(row);
+    }
+    this.vehicleSurface(rows, this.glassMat, false, false, this.cabinMesh);
+    if (spec.roof) {
+      const roofRows = [];
+      for (let i = 0; i <= 16; i++) {
+        const z = spec.roof[0] + (spec.roof[1] - spec.roof[0]) * i / 16, row = [];
+        for (let j = 0; j <= 12; j++) row.push(this.carCanopyPoint(spec, z, -0.78 + 1.56 * j / 12, 0.012));
+        roofRows.push(row);
+      }
+      this.vehicleSurface(roofRows, this.paintMat, false, false, this.cabinMesh);
+    }
+    for (const side of [-1, 1]) {
+      const lower = [];
+      for (let i = 0; i <= 20; i++) {
+        const z = start + (end - start) * i / 20;
+        lower.push(this.carCanopyPoint(spec, z, side * 1.53, 0.008));
+      }
+      this.vehicleTube(lower, 0.018, this.carbonMat, this.cabinMesh);
+      for (const [topZ, bottomZ, radius] of spec.pillars) {
+        const points = [];
+        for (let i = 0; i <= 8; i++) {
+          const t = i / 8, z = topZ + (bottomZ - topZ) * t;
+          points.push(this.carCanopyPoint(spec, z, side * (0.75 + 0.80 * t), 0.012));
+        }
+        this.vehicleTube(points, radius, this.paintMat, this.cabinMesh);
+      }
+    }
+  }
+
+  addCarSideLine(spec, side, points, radius, material) {
+    const curve = points.map(([z, y]) => {
+      const [width] = this.sampleCarSection(spec.body, z);
+      return [side * spec.width * 0.5 * width * 1.006, y, z * spec.length * 0.5];
+    });
+    this.vehicleTube(curve, radius, material);
+  }
+
+  addCarIntake(spec, side, start, end, low, high) {
+    const rows = [];
+    for (let i = 0; i <= 16; i++) {
+      const t = i / 16, z = start + (end - start) * t;
+      const [width] = this.sampleCarSection(spec.body, z);
+      const taper = Math.max(0.025, Math.sin(Math.PI * t));
+      const mid = (low + high) * 0.5, h = (high - low) * 0.5 * taper;
+      const ys = side < 0 ? [mid - h, mid + h] : [mid + h, mid - h];
+      rows.push(ys.map(y => [side * spec.width * 0.5 * width * 1.009, y, z * spec.length * 0.5]));
+    }
+    this.vehicleSurface(rows, this.carbonMat);
+  }
+
+  addSculptedWing(spec, spanRatio, height, zNorm) {
+    const half = spec.width * 0.5, z = zNorm * spec.length * 0.5;
+    for (const side of [-1, 1]) {
+      this.addVehicleRod(this.chassis, [side * half * 0.53, 0.67, z + 0.06],
+        [side * half * 0.53, height, z], 0.032, this.carbonMat);
+    }
+    const rows = [];
+    for (let i = 0; i <= 20; i++) {
+      const t = -1 + 2 * i / 20, x = t * half * spanRatio;
+      const y = height + 0.035 * t * t, chord = 0.16 * (1 - 0.18 * t * t);
+      rows.push([
+        [x, y, z + chord], [x, y + 0.035, z + chord * 0.45],
+        [x, y + 0.025, z - chord * 0.55], [x, y + 0.004, z - chord],
+        [x, y - 0.018, z - chord * 0.45], [x, y - 0.018, z + chord * 0.50]
+      ]);
+    }
+    this.vehicleSurface(rows, this.carbonMat, true, true);
+  }
+
+  addCarLamps(spec) {
+    const half = spec.width * 0.5, length = spec.length * 0.5;
+    for (const side of [-1, 1]) {
+      const front = [], rear = [];
+      for (let i = 0; i <= 8; i++) {
+        const t = i / 8;
+        front.push([side * half * (0.23 + 0.48 * t), spec.frontLampY + 0.035 * Math.sin(Math.PI * t),
+          length * (1.002 - 0.045 * t)]);
+        rear.push([side * half * (0.16 + 0.55 * t), spec.rearLampY + 0.025 * Math.sin(Math.PI * t),
+          -length * (1.008 - 0.025 * t)]);
+      }
+      this.vehicleTube(front, 0.054, this.trimMat);
+      this.vehicleTube(front.map(([x, y, z]) => [x, y + 0.008, z + 0.021]), 0.031, this.headlightMat);
+      this.vehicleTube(rear, 0.058, this.trimMat);
+      this.vehicleTube(rear.map(([x, y, z]) => [x, y + 0.006, z - 0.024]), 0.035, this.tailLightMat);
+    }
+    this.vehicleEllipsoid(this.carbonMat, [0, 0.40, -length + 0.015], [half * 0.76, 0.10, 0.07]);
+    for (const side of [-1, 1]) {
+      const exhaust = this.addVehiclePart(new THREE.CylinderGeometry(0.054, 0.060, 0.15, 16),
+        this.rimMat, [side * half * 0.54, 0.40, -length + 0.015], this.chassis, [Math.PI / 2, 0, 0]);
+      exhaust.castShadow = true;
+    }
+  }
+
+  carTopPoint(spec, z, ratio, offset = 0) {
+    const row = this.carBodyRow(spec, z);
+    const center = Math.floor(row.length / 2);
+    const [width] = this.sampleCarSection(spec.body, z);
+    const x = Math.abs(ratio) * spec.width * 0.5 * width;
+    let y = row[center][1];
+    for (let i = center; i < center + 4; i++) {
+      const a = row[i], b = row[i + 1];
+      if (x <= b[0]) {
+        const t = (x - a[0]) / (b[0] - a[0]);
+        y = a[1] + (b[1] - a[1]) * Math.max(0, t);
+        break;
+      }
+    }
+    return [Math.sign(ratio) * x, y + offset, z * spec.length * 0.5];
+  }
+
+  addCarTopVent(spec, side, start, end, center, halfWidth) {
+    const rows = [];
+    for (let i = 0; i <= 16; i++) {
+      const t = i / 16, z = start + (end - start) * t;
+      const w = halfWidth * Math.max(0.025, Math.sin(Math.PI * t));
+      const ratios = [side * center - w, side * center, side * center + w];
+      rows.push(ratios.map(r => this.carTopPoint(spec, z, r, 0.014)));
+    }
+    this.vehicleSurface(rows, this.carbonMat);
+    for (let i = 1; i <= 4; i++) {
+      const t = i / 5, z = start + (end - start) * t;
+      const w = halfWidth * Math.sin(Math.PI * t) * 0.78;
+      const points = [];
+      for (let j = 0; j <= 4; j++) {
+        points.push(this.carTopPoint(spec, z, side * center - w + 2 * w * j / 4, 0.021));
+      }
+      this.vehicleTube(points, 0.009, this.trimMat);
+    }
+  }
+
+  addCarBodyDetails(spec, index) {
+    const half = spec.width * 0.5, length = spec.length * 0.5;
+    const grilleY = Math.max(0.35, spec.frontLampY - 0.16);
+    this.vehicleEllipsoid(this.trimMat, [0, grilleY, length + 0.012], [half * 0.49, 0.068, 0.055]);
+    const lip = [];
+    for (let i = 0; i <= 12; i++) {
+      const t = -1 + 2 * i / 12;
+      lip.push([half * 0.65 * t, grilleY - 0.055, length * (1.002 - 0.022 * t * t)]);
+    }
+    this.vehicleTube(lip, 0.024, this.carbonMat);
+    if (index === 0 || index === 1) {
+      for (let i = -2; i <= 2; i++) {
+        this.vehicleTube([[i * half * 0.13 - half * 0.05, grilleY, length + 0.057],
+          [i * half * 0.13 + half * 0.05, grilleY, length + 0.057]], 0.009, this.rimMat);
+      }
+    } else {
+      for (const side of [-1, 1]) {
+        this.vehicleEllipsoid(this.carbonMat, [side * half * 0.65, grilleY + 0.005, length * 0.983],
+          [half * 0.15, 0.057, 0.045]);
+      }
+      const start = index === 5 ? -0.82 : index === 4 ? 0.60 : 0.53;
+      const end = index === 5 ? -0.46 : index === 4 ? 0.85 : 0.79;
+      for (const side of [-1, 1]) this.addCarTopVent(spec, side, start, end, index === 5 ? 0.47 : 0.43, 0.11);
+    }
+    if (index === 5) {
+      const spine = [];
+      for (let i = 0; i <= 12; i++) spine.push(this.carTopPoint(spec, -0.86 + 0.37 * i / 12, 0, 0.018));
+      this.vehicleTube(spine, 0.023, this.paintMat);
+    }
+  }
+
+  buildSculptedCar(index) {
     const designs = {
       0: {
-        length: 4.58, width: 1.94, wheel: 0.35, wheelZ: 1.34, roof: 1.40, canopy: 'sedan',
-        canopyWidth: 0.60, roofCapWidth: 0.54, roofCapLength: 0.86, roofCapZ: 0.18, pillars: [-1.05, -0.12, 0.66],
-        profile: { nose: 0.34, front: 0.67, archBase: 0.65, archPeak: 0.88, rear: 0.43, tail: 0.66, deck: 0.84, deckX: 0.55, cabinRearX: 0.92, cabinRearY: 0.82, cabinFrontX: -0.77, cowl: 0.84, hood: 0.73 }
+        width: 1.82, length: 4.35, radius: 0.33, tireWidth: 0.21, track: 0.82, frontWheelZ: 1.27, rearWheelZ: 1.23, spokes: 6,
+        frontLampY: 0.61, rearLampY: 0.66,
+        body: [[-1,.73,.61,.64,.35],[-.93,.90,.70,.74,.34],[-.72,.99,.79,.82,.34],[-.55,1,.82,.84,.34],[-.22,.96,.78,.82,.34],[.18,.96,.78,.82,.34],[.55,1,.82,.83,.34],[.81,.96,.75,.72,.34],[.95,.85,.62,.61,.35],[1,.66,.54,.55,.36]],
+        canopy: [[-.78,.59,.77,.81],[-.63,.76,.80,1.25],[-.43,.80,.81,1.49],[-.08,.80,.82,1.52],[.17,.74,.81,1.43],[.46,.60,.79,.84]],
+        roof: [-.46,.10], pillars: [[-.48,-.67,.027],[-.16,-.18,.022],[.11,.43,.027]]
       },
       1: {
-        length: 4.55, width: 1.98, wheel: 0.39, wheelZ: 1.36, roof: 1.17, canopy: 'roadster',
-        canopyWidth: 0.58, pillars: [-0.88],
-        profile: { nose: 0.26, front: 0.62, archBase: 0.63, archPeak: 0.91, rear: 0.42, tail: 0.66, deck: 0.82, deckX: 0.54, cabinRearX: 0.72, cabinRearY: 0.82, cabinFrontX: -0.56, cowl: 0.80, hood: 0.72 }
+        width: 1.89, length: 4.38, radius: 0.36, tireWidth: 0.23, track: 0.87, frontWheelZ: 1.28, rearWheelZ: 1.24, spokes: 8,
+        frontLampY: 0.52, rearLampY: 0.58,
+        body: [[-1,.74,.52,.54,.34],[-.91,.91,.66,.67,.34],[-.63,1,.79,.74,.34],[-.40,.97,.76,.72,.34],[-.08,.93,.72,.70,.34],[.24,.95,.73,.72,.34],[.58,1,.77,.72,.34],[.82,.95,.66,.59,.33],[.96,.82,.52,.51,.34],[1,.63,.46,.47,.35]],
+        canopy: [[.04,.72,.72,1.23],[.12,.76,.73,1.24],[.25,.71,.71,1.08],[.46,.56,.70,.76]],
+        roof: null, pillars: [[.08,.43,.025]], open: true
       },
       3: {
-        length: 4.86, width: 2.06, wheel: 0.40, wheelZ: 1.45, roof: 1.18, canopy: 'wedge',
-        canopyWidth: 0.52, roofCapWidth: 0.46, roofCapLength: 0.58, roofCapZ: 0.25, pillars: [-0.70, 0.18],
-        profile: { nose: 0.20, front: 0.53, archBase: 0.59, archPeak: 0.87, rear: 0.39, tail: 0.61, deck: 0.75, deckX: 0.48, cabinRearX: 0.90, cabinRearY: 0.76, cabinFrontX: -0.62, cowl: 0.77, hood: 0.62 }
+        width: 2.00, length: 4.58, radius: 0.38, tireWidth: 0.24, track: 0.93, frontWheelZ: 1.39, rearWheelZ: 1.40, spokes: 6,
+        frontLampY: 0.48, rearLampY: 0.59,
+        body: [[-1,.78,.55,.58,.34],[-.93,.94,.71,.70,.33],[-.72,1,.83,.75,.33],[-.51,1,.83,.77,.33],[-.26,.92,.72,.76,.33],[.10,.91,.72,.77,.33],[.52,1,.79,.66,.32],[.78,.96,.68,.53,.32],[.95,.82,.49,.47,.33],[1,.65,.43,.44,.34]],
+        canopy: [[-.63,.54,.73,.76],[-.42,.68,.75,1.10],[-.15,.72,.76,1.23],[.12,.69,.75,1.20],[.48,.53,.68,.73]],
+        roof: [-.24,.12], pillars: [[-.24,-.55,.030],[.10,.46,.027]], intake: true, wing: [0.80,.76,-.85]
       },
       4: {
-        length: 5.05, width: 2.26, wheel: 0.42, wheelZ: 1.50, roof: 1.28, canopy: 'gt',
-        canopyWidth: 0.62, roofCapWidth: 0.50, roofCapLength: 0.82, roofCapZ: -0.04, pillars: [-0.86, 0.14, 0.80],
-        profile: { nose: 0.26, front: 0.61, archBase: 0.66, archPeak: 0.95, rear: 0.44, tail: 0.71, deck: 0.87, deckX: 0.70, cabinRearX: 1.15, cabinRearY: 0.85, cabinFrontX: -0.78, cowl: 0.88, hood: 0.74 }
+        width: 2.14, length: 4.88, radius: 0.40, tireWidth: 0.24, track: 0.99, frontWheelZ: 1.47, rearWheelZ: 1.49, spokes: 10,
+        frontLampY: 0.62, rearLampY: 0.70,
+        body: [[-1,.77,.64,.65,.36],[-.93,.92,.77,.76,.35],[-.72,1,.87,.82,.35],[-.51,1,.88,.83,.35],[-.24,.96,.82,.84,.35],[.12,.96,.82,.86,.35],[.54,1,.85,.78,.35],[.81,.96,.74,.67,.35],[.95,.84,.62,.60,.36],[1,.67,.56,.57,.37]],
+        canopy: [[-.72,.55,.80,.84],[-.53,.74,.82,1.24],[-.26,.78,.84,1.37],[.05,.78,.85,1.39],[.29,.70,.82,1.27],[.58,.55,.77,.83]],
+        roof: [-.35,.14], pillars: [[-.39,-.64,.026],[-.09,-.10,.021],[.15,.55,.027]], intake: true, wing: [.84,.91,-.88]
       },
       5: {
-        length: 5.18, width: 2.28, wheel: 0.42, wheelZ: 1.54, roof: 1.16, canopy: 'aero',
-        canopyWidth: 0.44, roofCapWidth: 0.34, roofCapLength: 0.48, roofCapZ: 0.02, pillars: [-0.60, 0.10, 0.60],
-        profile: { nose: 0.18, front: 0.50, archBase: 0.59, archPeak: 0.90, rear: 0.38, tail: 0.64, deck: 0.78, deckX: 0.70, cabinRearX: 1.22, cabinRearY: 0.79, cabinFrontX: -0.75, cowl: 0.80, hood: 0.62 }
+        width: 2.20, length: 4.98, radius: 0.40, tireWidth: 0.25, track: 1.02, frontWheelZ: 1.50, rearWheelZ: 1.51, spokes: 5,
+        frontLampY: 0.48, rearLampY: 0.62,
+        body: [[-1,.76,.55,.57,.33],[-.94,.94,.74,.70,.32],[-.72,1,.89,.77,.32],[-.51,1,.87,.78,.32],[-.23,.90,.73,.78,.32],[.12,.89,.72,.76,.32],[.55,1,.83,.63,.31],[.80,.96,.67,.51,.31],[.95,.80,.48,.43,.32],[1,.62,.40,.42,.33]],
+        canopy: [[-.61,.49,.76,.79],[-.43,.63,.77,1.13],[-.17,.66,.78,1.27],[.11,.64,.77,1.25],[.44,.51,.69,.73]],
+        roof: [-.28,.10], pillars: [[-.24,-.55,.027],[.09,.43,.026]], intake: true, wing: [.86,.98,-.87]
       }
     };
-    const design = designs[typeIdx] || designs[1];
-    const isCitySedan = typeIdx === 0;
-    const isAeroCar = typeIdx >= 3;
-    const bodyLength = design.length;
-    const bodyWidth = design.width;
-    const wheelRadius = design.wheel;
-    const wheelZ = design.wheelZ;
-    const wheelX = bodyWidth * (typeIdx === 0 ? 0.41 : 0.435);
-    const archRadius = wheelRadius + 0.09;
-    const frontX = -bodyLength * 0.5;
-    const rearX = bodyLength * 0.5;
-    const p = design.profile;
-
-    const bodyShape = new THREE.Shape();
-    bodyShape.moveTo(frontX, p.nose);
-    bodyShape.quadraticCurveTo(frontX + 0.10, p.front - 0.12, frontX + 0.52, p.front);
-    bodyShape.lineTo(-wheelZ - archRadius * 1.18, p.archBase);
-    bodyShape.quadraticCurveTo(-wheelZ - archRadius * 0.72, p.archPeak, -wheelZ, p.archPeak + 0.02);
-    bodyShape.quadraticCurveTo(-wheelZ + archRadius * 0.72, p.archPeak, -wheelZ + archRadius * 1.18, p.archBase);
-    bodyShape.lineTo(wheelZ - archRadius * 1.18, p.archBase);
-    bodyShape.quadraticCurveTo(wheelZ - archRadius * 0.72, p.archPeak, wheelZ, p.archPeak + 0.02);
-    bodyShape.quadraticCurveTo(wheelZ + archRadius * 0.72, p.archPeak, wheelZ + archRadius * 1.18, p.archBase);
-    bodyShape.lineTo(rearX - 0.10, p.rear);
-    bodyShape.lineTo(rearX, p.rear + 0.02);
-    bodyShape.lineTo(rearX, p.tail);
-    bodyShape.quadraticCurveTo(rearX - 0.12, p.deck, p.deckX, p.deck);
-    bodyShape.lineTo(p.cabinRearX, p.cabinRearY);
-    bodyShape.quadraticCurveTo(0.05, p.cowl, p.cabinFrontX, p.cowl);
-    bodyShape.quadraticCurveTo(frontX + 0.75, p.hood, frontX, p.front);
-    bodyShape.closePath();
-
-    const makeProfileMesh = (shape, width, material, bevelSize) => {
-      const geometry = new THREE.ExtrudeGeometry(shape, {
-        depth: width,
-        bevelEnabled: true,
-        bevelSegments: 3,
-        steps: 1,
-        bevelSize,
-        bevelThickness: bevelSize,
-        curveSegments: 10
-      });
-      const mesh = new THREE.Mesh(geometry, material);
-      mesh.rotation.y = Math.PI / 2;
-      mesh.position.x = -width * 0.5;
-      mesh.castShadow = true;
-      mesh.receiveShadow = true;
-      this.chassis.add(mesh);
-      return mesh;
-    };
-
-    makeProfileMesh(bodyShape, bodyWidth, this.paintMat, 0.045);
-
-    const canopyShape = new THREE.Shape();
-    if (design.canopy === 'sedan') {
-      canopyShape.moveTo(-1.52, 0.81);
-      canopyShape.lineTo(-1.08, 1.22);
-      canopyShape.quadraticCurveTo(-0.96, design.roof, -0.72, design.roof);
-      canopyShape.lineTo(0.16, design.roof);
-      canopyShape.quadraticCurveTo(0.40, 1.35, 0.58, 1.18);
-      canopyShape.lineTo(1.08, 0.81);
-    } else if (design.canopy === 'roadster') {
-      // A short windscreen and open rear cockpit make this read as a roadster.
-      canopyShape.moveTo(-1.15, 0.78);
-      canopyShape.quadraticCurveTo(-1.04, 1.08, -0.76, design.roof);
-      canopyShape.lineTo(-0.34, design.roof);
-      canopyShape.quadraticCurveTo(-0.08, 1.10, 0.10, 0.78);
-    } else if (design.canopy === 'wedge') {
-      canopyShape.moveTo(-1.00, 0.77);
-      canopyShape.quadraticCurveTo(-0.84, 1.05, -0.50, design.roof);
-      canopyShape.lineTo(-0.08, design.roof);
-      canopyShape.quadraticCurveTo(0.38, 1.06, 0.74, 0.77);
-    } else if (design.canopy === 'gt') {
-      canopyShape.moveTo(-1.07, 0.81);
-      canopyShape.quadraticCurveTo(-0.88, 1.17, -0.46, design.roof);
-      canopyShape.quadraticCurveTo(-0.08, 1.32, 0.30, design.roof);
-      canopyShape.quadraticCurveTo(0.65, 1.14, 0.99, 0.81);
-    } else {
-      canopyShape.moveTo(-0.86, 0.76);
-      canopyShape.quadraticCurveTo(-0.72, 1.02, -0.40, design.roof);
-      canopyShape.quadraticCurveTo(-0.06, 1.22, 0.23, design.roof);
-      canopyShape.quadraticCurveTo(0.55, 1.03, 0.82, 0.76);
+    const spec = designs[index];
+    const rows = [];
+    for (let i = 0; i <= 80; i++) rows.push(this.carBodyRow(spec, -1 + 2 * i / 80));
+    this.vehicleSurface(rows, this.paintMat, true, true);
+    this.vehicleEllipsoid(this.carbonMat, [0, 0.32, 0], [spec.width * 0.37, 0.055, spec.length * 0.40]);
+    this.addCarCanopy(spec);
+    for (const side of [-1, 1]) {
+      for (const [wheelZ, front] of [[spec.frontWheelZ, true], [-spec.rearWheelZ, false]]) {
+        const wheel = this.createWheelAssembly(spec.radius, spec.tireWidth, spec.spokes);
+        wheel.position.set(side * spec.track, spec.radius, wheelZ);
+        this.chassis.add(wheel);
+        this.wheels.push({ mesh: wheel, isFront: front });
+        const lip = [];
+        for (let i = 0; i <= 20; i++) {
+          const a = Math.PI * i / 20, r = spec.radius + 0.047;
+          const z = wheelZ + Math.cos(a) * r;
+          const [width] = this.sampleCarSection(spec.body, z / (spec.length * 0.5));
+          lip.push([side * spec.width * 0.5 * width * 0.995, spec.radius + Math.sin(a) * r, z]);
+        }
+        this.vehicleTube(lip, 0.018, this.paintMat);
+      }
+      this.addCarSideLine(spec, side, [[-.43,.48],[-.17,.46],[.12,.46],[.37,.49]], 0.026, this.carbonMat);
+      if (spec.intake) this.addCarIntake(spec, side, -.43, .03, .51, .73);
+      else this.addCarSideLine(spec, side, [[-.25,.74],[-.26,.64],[-.24,.51]], 0.009, this.trimMat);
+      const mirrorZ = spec.open ? .28 : .34;
+      this.addVehicleRod(this.chassis, [side * spec.width * .39, .85, mirrorZ * spec.length * .5],
+        [side * spec.width * .49, .94, mirrorZ * spec.length * .5], .022, this.carbonMat);
+      this.vehicleEllipsoid(this.paintMat, [side * spec.width * .49, .95, mirrorZ * spec.length * .5],
+        [.105,.054,.145]);
     }
-    canopyShape.closePath();
-    const canopyWidth = bodyWidth * design.canopyWidth;
-    this.cabinMesh = makeProfileMesh(canopyShape, canopyWidth, this.glassMat, 0.025);
-
-    const addDetail = (geometry, material, x, y, z, rotationZ = 0) => {
-      const mesh = new THREE.Mesh(geometry, material);
-      mesh.position.set(x, y, z);
-      mesh.rotation.z = rotationZ;
-      mesh.castShadow = true;
-      this.chassis.add(mesh);
-      return mesh;
-    };
-
-    if (design.roofCapLength) {
-      addDetail(
-        new THREE.BoxGeometry(bodyWidth * design.roofCapWidth, 0.07, design.roofCapLength),
-        this.paintMat,
-        0,
-        design.roof + 0.015,
-        design.roofCapZ
-      );
-    }
-    (design.pillars || []).forEach((pillarX) => {
-      const pillarBottom = 0.84;
-      const pillarTop = design.roof - 0.025;
-      const pillarHeight = Math.max(0.12, pillarTop - pillarBottom);
+    if (spec.open) {
       for (const side of [-1, 1]) {
-        addDetail(
-          new THREE.BoxGeometry(0.045, pillarHeight, 0.055),
-          this.carbonMat,
-          side * canopyWidth * 0.49,
-          (pillarTop + pillarBottom) * 0.5,
-          -pillarX
-        );
+        this.vehicleEllipsoid(this.seatMat, [side * .33,.77,-.37], [.22,.09,.32]);
+        const back = this.vehicleEllipsoid(this.seatMat, [side * .33,.96,-.57], [.20,.26,.10]);
+        back.rotation.x = -.15;
+        this.vehicleTube([[side*.33-.13,.83,-.70],[side*.33-.10,1.12,-.72],
+          [side*.33+.10,1.12,-.72],[side*.33+.13,.83,-.70]], .027, this.carbonMat);
       }
-    });
+    }
+    this.addCarLamps(spec);
+    this.addCarBodyDetails(spec, index);
+    if (spec.wing) this.addSculptedWing(spec, ...spec.wing);
+  }
 
-    const noseZ = bodyLength * 0.5;
-    const tailZ = -bodyLength * 0.5;
-    addDetail(new THREE.BoxGeometry(bodyWidth * 0.78, 0.075, 0.24), this.carbonMat, 0, 0.36, noseZ - 0.07);
-    addDetail(new THREE.BoxGeometry(bodyWidth * 0.56, 0.10, 0.055), this.carbonMat, 0, 0.49, noseZ - 0.12);
-    addDetail(new THREE.BoxGeometry(bodyWidth * 0.64, 0.075, 0.05), this.tailLightMat, 0, 0.70, tailZ + 0.025);
-    addDetail(new THREE.BoxGeometry(bodyWidth * 0.70, 0.09, 0.20), this.carbonMat, 0, 0.31, tailZ + 0.11);
+  buildApexMotorcycle() {
+    const wheelRadius = 0.32;
+    const frontWheelZ = 0.80;
+    const rearWheelZ = -0.78;
+    this.bikeSteeringGroup = new THREE.Group();
+    this.bikeSteeringGroup.position.set(0, wheelRadius, frontWheelZ);
+    this.chassis.add(this.bikeSteeringGroup);
+
+    const frontWheel = this.createWheelAssembly(wheelRadius, 0.17, 6);
+    this.bikeSteeringGroup.add(frontWheel);
+    this.wheels.push({ mesh: frontWheel, isFront: true, steeringRoot: this.bikeSteeringGroup });
+
+    const forkGuard = this.addVehiclePart(
+      new THREE.SphereGeometry(1, 14, 10),
+      this.paintMat,
+      [0, 0.35, 0.015],
+      this.bikeSteeringGroup
+    );
+    forkGuard.scale.set(0.34, 0.065, 0.42);
 
     for (const side of [-1, 1]) {
-      addDetail(
-        new THREE.BoxGeometry(isCitySedan ? 0.36 : 0.44, 0.085, 0.055),
-        this.headlightMat,
-        side * bodyWidth * 0.29,
-        isCitySedan ? 0.70 : 0.73,
-        noseZ - 0.12,
-        side * -0.10
+      this.addVehicleRod(this.bikeSteeringGroup,
+        [side * 0.13, 0.04, -0.015],
+        [side * 0.13, 0.77, -0.13],
+        0.036,
+        this.frameMat
       );
-
-      addDetail(
-        new THREE.BoxGeometry(isCitySedan ? 0.025 : 0.045, 0.055, bodyLength * (isCitySedan ? 0.34 : 0.48)),
-        this.rimMat,
-        side * (bodyWidth * (isCitySedan ? 0.50 : 0.48)),
-        0.67,
-        0
+      this.addVehicleRod(this.bikeSteeringGroup,
+        [side * 0.13, 0.58, -0.10],
+        [side * 0.13, 0.74, -0.13],
+        0.052,
+        this.rimMat
       );
-
-      const wheel = this.createWheelAssembly(wheelRadius, isCitySedan ? 0.30 : 0.34);
-      wheel.position.set(side * wheelX, wheelRadius, wheelZ);
-      this.chassis.add(wheel);
-      this.wheels.push({ mesh: wheel, isFront: true });
-
-      const rearWheel = this.createWheelAssembly(wheelRadius, isCitySedan ? 0.30 : 0.34);
-      rearWheel.position.set(side * wheelX, wheelRadius, -wheelZ);
-      this.chassis.add(rearWheel);
-      this.wheels.push({ mesh: rearWheel, isFront: false });
     }
 
-    if (isCitySedan) {
-      // A practical compact sedan: upright roof, short overhangs and a clear grille.
-      addDetail(new THREE.BoxGeometry(bodyWidth * 0.42, 0.24, 0.055), this.carbonMat, 0, 0.56, noseZ - 0.16);
-      addDetail(new THREE.BoxGeometry(0.12, 0.12, 0.20), this.carbonMat, -bodyWidth * 0.51, 0.88, 0.46);
-      addDetail(new THREE.BoxGeometry(0.12, 0.12, 0.20), this.carbonMat, bodyWidth * 0.51, 0.88, 0.46);
-      for (const side of [-1, 1]) {
-        addDetail(new THREE.BoxGeometry(0.025, 0.28, 0.035), this.carbonMat, side * bodyWidth * 0.505, 0.74, 0.06);
-        addDetail(new THREE.BoxGeometry(0.025, 0.24, 0.035), this.carbonMat, side * bodyWidth * 0.505, 0.72, -0.78);
-        addDetail(new THREE.BoxGeometry(0.04, 0.035, 0.12), this.rimMat, side * bodyWidth * 0.515, 0.91, 0.30);
+    const headlight = this.addVehiclePart(
+      new THREE.SphereGeometry(1, 14, 10),
+      this.headlightMat,
+      [0, 0.56, 0.27],
+      this.bikeSteeringGroup
+    );
+    headlight.scale.set(0.18, 0.12, 0.075);
+    const frontFairing = this.addVehiclePart(
+      new THREE.SphereGeometry(1, 16, 10),
+      this.paintMat,
+      [0, 0.56, 0.08],
+      this.bikeSteeringGroup
+    );
+    frontFairing.scale.set(0.34, 0.34, 0.23);
+
+    const windscreen = this.addVehiclePart(
+      new THREE.PlaneGeometry(0.48, 0.34),
+      this.glassMat,
+      [0, 0.83, 0.00],
+      this.bikeSteeringGroup,
+      [-0.34, 0, 0]
+    );
+    windscreen.material = this.glassMat;
+
+    this.addVehiclePart(
+      new THREE.BoxGeometry(0.25, 0.12, 0.08),
+      this.trimMat,
+      [0, 0.77, -0.08],
+      this.bikeSteeringGroup
+    );
+    this.addVehiclePart(
+      new THREE.PlaneGeometry(0.17, 0.075),
+      this.neonAccentMat,
+      [0, 0.79, -0.125],
+      this.bikeSteeringGroup,
+      [0, Math.PI, 0]
+    );
+
+    this.addVehicleRod(this.bikeSteeringGroup, [-0.34, 0.78, -0.10], [0.34, 0.78, -0.10], 0.026, this.frameMat);
+    for (const side of [-1, 1]) {
+      this.addVehicleRod(this.bikeSteeringGroup,
+        [side * 0.16, 0.76, -0.10],
+        [side * 0.32, 0.72, -0.04],
+        0.027,
+        this.frameMat
+      );
+      this.addVehicleRod(this.bikeSteeringGroup,
+        [side * 0.31, 0.72, -0.04],
+        [side * 0.38, 0.73, -0.04],
+        0.048,
+        this.trimMat
+      );
+      this.addVehicleRod(this.bikeSteeringGroup,
+        [side * 0.27, 0.76, -0.08],
+        [side * 0.39, 0.64, 0.05],
+        0.012,
+        this.rimMat
+      );
+      const mirror = this.addVehiclePart(
+        new THREE.SphereGeometry(1, 10, 8),
+        this.carbonMat,
+        [side * 0.42, 0.92, -0.08],
+        this.bikeSteeringGroup
+      );
+      mirror.scale.set(0.11, 0.045, 0.075);
+    }
+
+    const rearWheel = this.createWheelAssembly(wheelRadius, 0.20, 6);
+    rearWheel.position.set(0, wheelRadius, rearWheelZ);
+    this.chassis.add(rearWheel);
+    this.wheels.push({ mesh: rearWheel, isFront: false });
+
+    this.addVehicleRod(this.chassis, [-0.17, 0.53, -0.43], [-0.15, 0.36, rearWheelZ], 0.045, this.frameMat);
+    this.addVehicleRod(this.chassis, [0.17, 0.53, -0.43], [0.15, 0.36, rearWheelZ], 0.045, this.frameMat);
+    this.addVehicleRod(this.chassis, [-0.15, 0.36, rearWheelZ], [0.15, 0.36, rearWheelZ], 0.035, this.frameMat);
+
+    const engine = this.addVehiclePart(
+      new THREE.BoxGeometry(0.48, 0.43, 0.50),
+      this.carbonMat,
+      [0, 0.67, -0.02]
+    );
+    engine.rotation.x = -0.10;
+    const engineFinGeometry = new THREE.BoxGeometry(0.035, 0.035, 0.37);
+    const engineFins = new THREE.InstancedMesh(engineFinGeometry, this.rimMat, 10);
+    const engineFinPose = new THREE.Object3D();
+    let engineFinIndex = 0;
+    for (const side of [-1, 1]) {
+      for (let fin = 0; fin < 5; fin++) {
+        engineFinPose.position.set(side * 0.25, 0.54 + fin * 0.065, -0.02);
+        engineFinPose.rotation.set(0, 0, 0);
+        engineFinPose.updateMatrix();
+        engineFins.setMatrixAt(engineFinIndex++, engineFinPose.matrix);
       }
-    } else if (typeIdx === 1) {
-      // Low roadster proportions with twin seat humps and a broad front splitter.
-      addDetail(new THREE.BoxGeometry(bodyWidth * 0.92, 0.07, 0.34), this.carbonMat, 0, 0.32, noseZ - 0.02);
-      addDetail(new THREE.BoxGeometry(0.14, 0.22, 0.14), this.carbonMat, -0.42, 1.10, -0.30);
-      addDetail(new THREE.BoxGeometry(0.14, 0.22, 0.14), this.carbonMat, 0.42, 1.10, -0.30);
-    } else if (typeIdx === 3) {
-      // Vortex V10: wedge nose, side intakes and a compact track spoiler.
-      for (const side of [-1, 1]) {
-        addDetail(new THREE.BoxGeometry(0.12, 0.22, 0.68), this.carbonMat, side * bodyWidth * 0.49, 0.78, -0.42);
-      }
-      addDetail(new THREE.BoxGeometry(bodyWidth * 0.84, 0.08, 0.24), this.carbonMat, 0, 1.04, tailZ + 0.34);
-      addDetail(new THREE.BoxGeometry(bodyWidth * 0.88, 0.065, 0.28), this.carbonMat, 0, 1.23, tailZ + 0.28);
-    } else if (typeIdx === 4) {
-      // Aether GTR-X: wide GT rear wing, hood extractor and pronounced side sills.
-      addDetail(new THREE.BoxGeometry(bodyWidth * 0.66, 0.10, 0.42), this.carbonMat, 0, 0.92, noseZ - 0.82);
-      addDetail(new THREE.BoxGeometry(0.08, 0.34, 0.08), this.carbonMat, -bodyWidth * 0.34, 1.00, tailZ + 0.34);
-      addDetail(new THREE.BoxGeometry(0.08, 0.34, 0.08), this.carbonMat, bodyWidth * 0.34, 1.00, tailZ + 0.34);
-      addDetail(new THREE.BoxGeometry(bodyWidth * 0.98, 0.10, 0.32), this.carbonMat, 0, 1.28, tailZ + 0.34);
-      addDetail(new THREE.BoxGeometry(bodyWidth * 0.96, 0.07, 0.32), this.carbonMat, 0, 0.36, tailZ + 0.16);
-    } else if (isAeroCar) {
-      // Valkyrie: narrow fighter-style canopy, twin-level wing and rear aero fins.
-      addDetail(new THREE.BoxGeometry(bodyWidth * 0.84, 0.08, 0.38), this.carbonMat, 0, 0.32, noseZ - 0.02);
-      addDetail(new THREE.BoxGeometry(0.075, 0.40, 0.085), this.carbonMat, -bodyWidth * 0.37, 1.00, tailZ + 0.36);
-      addDetail(new THREE.BoxGeometry(0.075, 0.40, 0.085), this.carbonMat, bodyWidth * 0.37, 1.00, tailZ + 0.36);
-      addDetail(new THREE.BoxGeometry(bodyWidth * 0.94, 0.075, 0.30), this.carbonMat, 0, 1.30, tailZ + 0.36);
-      addDetail(new THREE.BoxGeometry(bodyWidth * 0.76, 0.065, 0.26), this.carbonMat, 0, 1.50, tailZ + 0.36);
-      addDetail(new THREE.BoxGeometry(0.10, 0.34, 0.68), this.carbonMat, -bodyWidth * 0.43, 0.88, tailZ + 0.68, -0.12);
-      addDetail(new THREE.BoxGeometry(0.10, 0.34, 0.68), this.carbonMat, bodyWidth * 0.43, 0.88, tailZ + 0.68, 0.12);
+    }
+    engineFins.instanceMatrix.needsUpdate = true;
+    engineFins.castShadow = true;
+    this.chassis.add(engineFins);
+
+    this.addVehicleRod(this.chassis, [0, 0.58, -0.24], [0, 0.87, 0.50], 0.055, this.frameMat);
+    this.addVehicleRod(this.chassis, [-0.21, 0.55, -0.43], [-0.18, 0.91, 0.06], 0.043, this.frameMat);
+    this.addVehicleRod(this.chassis, [0.21, 0.55, -0.43], [0.18, 0.91, 0.06], 0.043, this.frameMat);
+    this.addVehicleRod(this.chassis, [0, 0.85, 0.48], [0, 0.61, 0.78], 0.055, this.frameMat);
+
+    const fuelTank = this.addVehiclePart(
+      new THREE.SphereGeometry(1, 18, 12),
+      this.paintMat,
+      [0, 1.00, 0.10]
+    );
+    fuelTank.scale.set(0.37, 0.28, 0.48);
+    const tankAccent = this.addVehiclePart(
+      new THREE.BoxGeometry(0.045, 0.018, 0.48),
+      this.carbonMat,
+      [0, 1.276, 0.08]
+    );
+
+    const seat = this.addVehiclePart(
+      new THREE.SphereGeometry(1, 14, 10),
+      this.seatMat,
+      [0, 0.99, -0.48]
+    );
+    seat.scale.set(0.31, 0.12, 0.48);
+    const tailCowl = this.addVehiclePart(
+      new THREE.SphereGeometry(1, 14, 10),
+      this.paintMat,
+      [0, 1.00, -0.87]
+    );
+    tailCowl.scale.set(0.31, 0.20, 0.40);
+    this.addVehiclePart(
+      new THREE.BoxGeometry(0.28, 0.08, 0.055),
+      this.tailLightMat,
+      [0, 1.05, -1.15]
+    );
+
+    for (const side of [-1, 1]) {
+      const fairing = this.addVehiclePart(
+        new THREE.SphereGeometry(1, 14, 10),
+        this.paintMat,
+        [side * 0.22, 0.78, 0.54]
+      );
+      fairing.scale.set(0.18, 0.28, 0.35);
+      this.addVehiclePart(
+        new THREE.BoxGeometry(0.035, 0.13, 0.27),
+        this.carbonMat,
+        [side * 0.34, 0.73, 0.49],
+        this.chassis,
+        [0, side * -0.16, 0]
+      );
+      this.addVehicleRod(this.chassis, [side * 0.35, 0.58, -0.27], [side * 0.35, 0.58, -0.87], 0.045, this.rimMat);
+      const muffler = this.addVehiclePart(
+        new THREE.CylinderGeometry(0.082, 0.092, 0.50, 12),
+        this.carbonMat,
+        [side * 0.35, 0.58, -0.66],
+        this.chassis,
+        [Math.PI / 2, 0, 0]
+      );
+      muffler.receiveShadow = true;
+    }
+
+    this.cabinMesh = new THREE.Group();
+    this.chassis.add(this.cabinMesh);
+    const riderTorso = this.addVehiclePart(
+      new THREE.SphereGeometry(1, 14, 10),
+      this.seatMat,
+      [0, 1.27, 0.06],
+      this.cabinMesh,
+      [0.34, 0, 0]
+    );
+    riderTorso.scale.set(0.25, 0.36, 0.29);
+    const riderHelmet = this.addVehiclePart(
+      new THREE.SphereGeometry(1, 14, 10),
+      this.carbonMat,
+      [0, 1.67, 0.36],
+      this.cabinMesh
+    );
+    riderHelmet.scale.set(0.20, 0.21, 0.22);
+    this.addVehiclePart(new THREE.BoxGeometry(0.23, 0.04, 0.035), this.neonAccentMat, [0, 1.70, 0.545], this.cabinMesh);
+    for (const side of [-1, 1]) {
+      this.addVehicleRod(this.cabinMesh, [side * 0.17, 1.43, 0.10], [side * 0.27, 1.17, 0.43], 0.075, this.seatMat);
+      this.addVehicleRod(this.cabinMesh, [side * 0.27, 1.17, 0.43], [side * 0.34, 1.09, 0.70], 0.060, this.seatMat);
+      this.addVehicleRod(this.cabinMesh, [side * 0.14, 1.03, -0.22], [side * 0.27, 0.72, 0.00], 0.10, this.seatMat);
+      this.addVehicleRod(this.cabinMesh, [side * 0.27, 0.72, 0.00], [side * 0.20, 0.57, -0.42], 0.075, this.seatMat);
     }
   }
 
   rebuildModel(typeIdx) {
+    const safeTypeIdx = Number.isInteger(typeIdx) && typeIdx >= 0 && typeIdx < VEHICLES.length ? typeIdx : 0;
     const retiredGeometries = new Set();
     while (this.chassis.children.length > 0) {
       const oldModelPart = this.chassis.children[0];
@@ -4703,65 +6540,41 @@ class PlayerVehicle {
     retiredGeometries.forEach((geometry) => geometry.dispose());
     this.wheels = [];
     this.cabinMesh = null;
+    this.bikeSteeringGroup = null;
+    this.modelTypeIdx = safeTypeIdx;
+    this.paintMat.color.set(VEHICLE_FINISHES[safeTypeIdx].color);
 
-    const veh = VEHICLES[typeIdx];
-    this.cockpitGroup.position.set(veh.seatPos[0], veh.seatPos[1], veh.seatPos[2]);
-
-    if (typeIdx === 2) {
-      const frame = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.55, 2.15), this.paintMat);
-      frame.position.set(0, 0.68, 0);
-      frame.castShadow = true;
-      this.chassis.add(frame);
-
-      const fairing = new THREE.Mesh(new THREE.ConeGeometry(0.38, 0.95, 6), this.paintMat);
-      fairing.rotation.x = Math.PI / 2;
-      fairing.position.set(0, 0.82, 0.98);
-      this.chassis.add(fairing);
-
-      this.cabinMesh = new THREE.Group();
-      const riderTorso = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.68, 0.45), this.carbonMat);
-      riderTorso.position.set(0, 1.22, -0.1);
-      riderTorso.rotation.x = 0.44;
-      this.cabinMesh.add(riderTorso);
-
-      const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.24, 14, 14), this.paintMat);
-      helmet.position.set(0, 1.62, 0.15);
-      this.cabinMesh.add(helmet);
-      this.chassis.add(this.cabinMesh);
-
-      const tailLight = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.14, 0.1), this.tailLightMat);
-      tailLight.position.set(0, 0.82, -1.08);
-      this.chassis.add(tailLight);
-
-      [[0, 0.38, 0.96, true], [0, 0.38, -0.96, false]].forEach(([wx, wy, wz, isFront]) => {
-        const wheel = this.createWheelAssembly(0.38, 0.24);
-        wheel.position.set(wx, wy, wz);
-        this.chassis.add(wheel);
-        this.wheels.push({ mesh: wheel, isFront });
-      });
-      return;
-    }
-
-    this.buildModernCarModel(typeIdx);
+    const vehicle = VEHICLES[safeTypeIdx];
+    this.cockpitGroup.position.set(vehicle.seatPos[0], vehicle.seatPos[1], vehicle.seatPos[2]);
+    const modelBuilders = [
+      () => this.buildSculptedCar(0),
+      () => this.buildSculptedCar(1),
+      () => this.buildApexMotorcycle(),
+      () => this.buildSculptedCar(3),
+      () => this.buildSculptedCar(4),
+      () => this.buildSculptedCar(5)
+    ];
+    modelBuilders[safeTypeIdx]();
   }
-
 
   updateVisuals(dt, brakingActive) {
     const rollSpeed = (state.speed / 0.38) * dt;
     this.wheels.forEach((w) => {
       w.mesh.rotation.x += rollSpeed;
       if (w.isFront) {
-        w.mesh.rotation.y = state.steerAngle * 0.85;
+        if (w.steeringRoot) w.steeringRoot.rotation.y = state.steerAngle * 0.85;
+        else w.mesh.rotation.y = state.steerAngle * 0.85;
       }
     });
     this.tailLightMat.emissiveIntensity = brakingActive ? 4.8 : 1.5;
 
     const isDriverView = state.started && CAMERAS[state.cameraIdx].mode === 'driver';
-    this.cockpitGroup.visible = isDriverView;
+    const isMotorcycle = state.vehicleIdx === 2;
+    this.cockpitGroup.visible = isDriverView && !isMotorcycle;
     if (this.cabinMesh) {
       this.cabinMesh.visible = !isDriverView;
     }
-    if (isDriverView && this.steeringWheel) {
+    if (isDriverView && !isMotorcycle && this.steeringWheel) {
       this.steeringWheel.rotation.z = -state.steerAngle * 2.4;
       this.updateDashboardScreen();
       this.updateWindshieldRainAndWipers(dt);
@@ -5422,6 +7235,7 @@ function resolveTrafficBumps(dt, veh) {
     if (tc.hitCooldown <= 0) {
       tc.hitCooldown = 0.55;
       tc.recoverTimer = 0.9;
+      progression.recordImpact();
 
       const relSpeed = Math.abs(state.speed - tc.dir * tc.speed);
       tc.knockVelX = -sideSign * Math.min(2.2, 0.55 + relSpeed * 0.035);
@@ -5450,6 +7264,8 @@ function resolveTrafficBumps(dt, veh) {
 
 function updatePhysics(dt) {
   const veh = VEHICLES[state.vehicleIdx];
+  const movementStartX = state.pos.x;
+  const movementStartZ = state.pos.z;
 
   const manualGas = Boolean(keys['KeyW'] || keys['ArrowUp']);
   const manualBrake = Boolean(keys['KeyS'] || keys['ArrowDown']);
@@ -5660,6 +7476,7 @@ function updatePhysics(dt) {
 
       if (normalVelocity > 7 && Math.abs(state.speed) > 8 && state.crashCooldown <= 0) {
         state.crashCooldown = 0.55;
+        progression.recordImpact();
         state.speed *= 0.96;
         state.camShake = 0.045;
         state.impactRoll = -signLat * 0.025;
@@ -5754,7 +7571,11 @@ function updatePhysics(dt) {
   playerVehicle.chassis.rotation.z = state.roll;
 
   state.isDrifting = !state.airborne && (handbrake || Math.abs(nextLat) > 3.8);
-  state.distance += Math.abs(nextFwd) * dt;
+  const actualMovementMeters = Math.hypot(state.pos.x - movementStartX, state.pos.z - movementStartZ);
+  state.distance += actualMovementMeters;
+  if (state.started) {
+    progression.recordMovement(actualMovementMeters, dt, Math.abs(state.speed), state.vehicleIdx, state.seasonIdx, state.weatherIdx, curStruct, !state.isOffRoad);
+  }
 
   // Detect Tunnel, Suspension Bridge & Overpass (No toast popup message on tunnel entry!)
   const nowInTunnel = (curStruct === 'tunnel');
@@ -6062,6 +7883,10 @@ function togglePauseModal() {
 function startDrive(withAutodrive = false) {
   audio.init();
   audio.ensureRunning();
+  if (!state.started) {
+    progression.startSession();
+    state.distance = 0;
+  }
   state.started = true;
   document.getElementById('splashScreen').classList.add('hidden');
   document.getElementById('hudContainer').classList.add('active');
@@ -6175,14 +8000,6 @@ window.addEventListener('wheel', (e) => {
 
 document.querySelectorAll('[data-vehicle]').forEach((btn) => {
   btn.addEventListener('click', () => selectVehicle(Number(btn.dataset.vehicle)));
-});
-
-document.querySelectorAll('#paintSwatches .color-swatch').forEach((swatch) => {
-  swatch.addEventListener('click', () => {
-    document.querySelectorAll('#paintSwatches .color-swatch').forEach((s) => s.classList.remove('active'));
-    swatch.classList.add('active');
-    playerVehicle.setPaintColor(swatch.dataset.color);
-  });
 });
 
 document.querySelectorAll('[data-season]').forEach((btn) => {
@@ -6299,6 +8116,8 @@ document.getElementById('btnResetStats').addEventListener('click', () => {
 
 window.addEventListener('keydown', (e) => {
   if (e.target && e.target.tagName === 'INPUT') return;
+  if (document.getElementById('journeyOverlay').classList.contains('active')) return;
+  if (document.getElementById('settingsModal').classList.contains('active') && !['Escape', 'KeyP'].includes(e.code)) return;
 
   if (!keys[e.code]) {
     if ((e.code === 'KeyW' || e.code === 'ArrowUp') && state.doubleTapBoostEnabled) {
@@ -6316,6 +8135,7 @@ window.addEventListener('keydown', (e) => {
     else if (e.code === 'Digit5') selectVehicle(4);
     else if (e.code === 'Digit6') selectVehicle(5);
     else if (e.code === 'KeyF' && state.started) toggleAutodrive();
+    else if (e.code === 'KeyJ') progression.openDashboard();
     else if (e.code === 'KeyR' && state.started) resetToRoad(true);
     else if (e.code === 'KeyC' && state.started) cycleCamera();
     else if (e.code === 'Backquote' && state.started) {
@@ -6400,6 +8220,7 @@ resetToRoad(false);
 worldManager.update(state.pos.z);
 syncCruiseUI();
 updateHUD();
+progression.renderJourneyBadge();
 document.getElementById('btnAudioMute').classList.add('active-pill');
 
 const clock = new THREE.Clock();
@@ -6411,7 +8232,7 @@ function animate() {
   if (!state.paused) {
     // Keep vehicle/traffic motion in small steps so fast cars cannot cross each
     // other's collision volumes between rendered frames.
-    const simulationSteps = Math.max(1, Math.ceil(dt / (1 / 90)));
+  const simulationSteps = Math.max(1, Math.ceil(dt / (1 / 90)));
     const stepDt = dt / simulationSteps;
     for (let step = 0; step < simulationSteps; step++) {
       trafficManager.update(stepDt, state.pos.z);
@@ -6465,3 +8286,5 @@ window.onload = () => {
 </script>
 </body>
 </html>
+
+
